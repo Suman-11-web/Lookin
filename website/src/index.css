@@ -3,20 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: dark;
-    --bg-primary: #080a0b;
-    --bg-secondary: #111411;
-    --bg-card: #191e1b;
-    --accent-emerald: #65e6a0;
-    --accent-cyan: #55dfff;
-    --text-primary: #f5f5f7;
-    --text-secondary: #86868b;
-  }
-
   html {
-    background-color: #080a0b;
-    color: #f5f5f7;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -24,50 +11,96 @@
   }
 
   body {
-    background-color: #080a0b;
     overflow-x: hidden;
+    background-color: #ffffff;
+    color: #1d1d1f;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.dark body {
+    background-color: #080a0b;
+    color: #f5f5f7;
   }
 }
 
-/* Subtle Apple-style glass surfaces */
-.glass-nav {
-  background: rgba(8, 10, 11, 0.72);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
+/* Official Apple Sky-Blue Atmospheric Hero (Light Mode) */
+.hero-sky-light {
+  background:
+    radial-gradient(ellipse 90% 70% at 20% 10%, rgba(135, 222, 255, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 65% at 82% 20%, rgba(10, 132, 255, 0.72) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 60% at 50% 95%, rgba(90, 200, 250, 0.65) 0%, transparent 65%),
+    linear-gradient(180deg, #1b98ff 0%, #2aa8ff 46%, #58c4ff 82%, #eaf6ff 97%, #ffffff 100%);
 }
 
-.glass-panel {
-  background: linear-gradient(180deg, rgba(25, 30, 27, 0.78) 0%, rgba(17, 20, 17, 0.92) 100%);
+/* Luminous Midnight-Azure Hero (Dark Mode) */
+.hero-sky-dark {
+  background:
+    radial-gradient(ellipse 85% 60% at 25% 10%, rgba(85, 223, 255, 0.24) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 60% at 78% 18%, rgba(10, 132, 255, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 50% 80%, rgba(101, 230, 160, 0.12) 0%, transparent 65%),
+    linear-gradient(180deg, #071e38 0%, #091829 48%, #080a0b 100%);
+}
+
+/* Subtle architectural light grid overlay on hero */
+.hero-light-rays {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 78%);
+}
+
+/* Official Apple Sky-Blue Horizon Footer */
+.footer-sky-light {
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 100%, rgba(0, 122, 255, 0.85) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 60% at 20% 80%, rgba(90, 200, 250, 0.7) 0%, transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, #ddf1ff 22%, #72c9ff 58%, #1e96ff 100%);
+}
+
+.footer-sky-dark {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 100%, rgba(10, 132, 255, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 50% at 25% 85%, rgba(85, 223, 255, 0.18) 0%, transparent 65%),
+    linear-gradient(180deg, #080a0b 0%, #091726 48%, #0c2c4d 100%);
+}
+
+/* Liquid Glass Floating Dock Pill */
+.floating-dock-light {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: saturate(200%) blur(24px);
+  -webkit-backdrop-filter: saturate(200%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 16px 48px rgba(0, 32, 76, 0.16),
+    0 2px 10px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.floating-dock-dark {
+  background: rgba(18, 22, 25, 0.78);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Adaptive Glass Panel for Cards */
+.apple-panel {
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .apple-panel {
+  background: linear-gradient(180deg, rgba(25, 30, 27, 0.82) 0%, rgba(17, 20, 17, 0.94) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-.glass-card-hover {
-  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.glass-card-hover:hover {
-  border-color: rgba(101, 230, 160, 0.25);
-  box-shadow:
-    0 28px 90px rgba(0, 0, 0, 0.6),
-    0 0 40px rgba(101, 230, 160, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.text-gradient-hero {
-  background: linear-gradient(180deg, #ffffff 0%, #e4e8e6 62%, #9aa4a0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-biometric {
-  background: linear-gradient(135deg, #65e6a0 0%, #55dfff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

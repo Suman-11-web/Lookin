@@ -40,7 +40,7 @@ export default function ProductDemo() {
   const isExpanded = stage !== 'idle';
 
   return (
-    <section className="relative py-28 sm:py-36 px-6 bg-[#080A0B]">
+    <section className="relative py-24 sm:py-32 px-6 bg-white dark:bg-[#080A0B] transition-colors duration-300">
       <div className="max-w-5xl mx-auto">
         {/* Section Heading */}
         <motion.div
@@ -48,15 +48,15 @@ export default function ProductDemo() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="text-center max-w-2xl mx-auto mb-14 sm:mb-16"
         >
-          <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#55DFFF] mb-4">
+          <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#007AFF] dark:text-[#55DFFF] mb-4">
             DYNAMIC ISLAND EXPERIENCE
           </p>
-          <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] text-[#F5F5F7]">
+          <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] text-[#1D1D1F] dark:text-[#F5F5F7]">
             Unlock with a glance.
           </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-[#86868B]">
+          <p className="mt-5 text-[17px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
             LOOKIN lives seamlessly inside your MacBook notch—expanding only when
             needed, confirming your presence in milliseconds, and folding away as your
             desktop opens.
@@ -71,43 +71,43 @@ export default function ProductDemo() {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto max-w-4xl"
         >
-          {/* Ambient Backlight Behind Display */}
+          {/* Ambient Sky/Emerald Backlight */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-6 rounded-[40px] bg-gradient-to-b from-[#65E6A0]/[0.08] via-[#55DFFF]/[0.05] to-transparent blur-3xl"
+            className="pointer-events-none absolute -inset-6 rounded-[40px] bg-gradient-to-b from-[#007AFF]/[0.14] via-[#5AC8FA]/[0.08] to-transparent dark:from-[#65E6A0]/[0.09] dark:via-[#55DFFF]/[0.06] blur-3xl"
           />
 
           {/* Display Lid Bezel */}
-          <div className="relative rounded-t-[26px] sm:rounded-t-[32px] bg-[#0B0D0E] p-2.5 sm:p-3.5 border border-white/[0.14] shadow-[0_40px_110px_rgba(0,0,0,0.9)]">
+          <div className="relative rounded-t-[26px] sm:rounded-t-[32px] bg-[#0B0D0E] p-2.5 sm:p-3.5 border border-black/15 dark:border-white/[0.14] shadow-[0_36px_90px_rgba(0,24,60,0.22)] dark:shadow-[0_40px_110px_rgba(0,0,0,0.9)]">
             {/* Inner Screen */}
             <div className="relative aspect-[16/10] w-full rounded-[18px] sm:rounded-[22px] overflow-hidden bg-[#07090A] border border-white/[0.06]">
-              {/* macOS Wallpaper Backdrop */}
+              {/* macOS Sky-Blue & Aurora Wallpaper Backdrop */}
               <motion.div
                 animate={{
                   scale: stage === 'unlocked' ? 1.04 : 1,
-                  filter: stage === 'unlocked' ? 'brightness(1.08)' : 'brightness(0.85)',
+                  filter: stage === 'unlocked' ? 'brightness(1.1)' : 'brightness(0.88)',
                 }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(ellipse 85% 65% at 50% 15%, rgba(85,223,255,0.22) 0%, rgba(101,230,160,0.12) 38%, rgba(12,16,15,0.96) 78%, #07090A 100%)',
+                    'radial-gradient(ellipse 90% 70% at 50% 10%, rgba(56,182,255,0.45) 0%, rgba(10,132,255,0.22) 38%, rgba(11,17,24,0.94) 76%, #07090A 100%)',
                 }}
               />
 
-              {/* Subtle Top Menu Bar (Appears on Unlock) */}
+              {/* Subtle Top Menu Bar */}
               <motion.div
-                animate={{ opacity: stage === 'unlocked' ? 1 : 0.3 }}
+                animate={{ opacity: stage === 'unlocked' ? 1 : 0.35 }}
                 transition={{ duration: 0.4 }}
-                className="relative z-10 flex items-center justify-between px-5 pt-2 text-[11px] font-medium text-[#F5F5F7]/80"
+                className="relative z-10 flex items-center justify-between px-5 pt-2 text-[11px] font-medium text-white/85"
               >
                 <div className="flex items-center gap-4">
                   <span className="font-semibold">Finder</span>
-                  <span className="hidden sm:inline text-[#F5F5F7]/60">File</span>
-                  <span className="hidden sm:inline text-[#F5F5F7]/60">Edit</span>
-                  <span className="hidden sm:inline text-[#F5F5F7]/60">View</span>
+                  <span className="hidden sm:inline text-white/65">File</span>
+                  <span className="hidden sm:inline text-white/65">Edit</span>
+                  <span className="hidden sm:inline text-white/65">View</span>
                 </div>
-                <div className="flex items-center gap-3 text-[#F5F5F7]/75">
+                <div className="flex items-center gap-3 text-white/80">
                   <span>100%</span>
                   <span>9:41</span>
                 </div>
@@ -126,7 +126,6 @@ export default function ProductDemo() {
                   transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                   className="bg-black shadow-[0_18px_48px_rgba(0,0,0,0.92)] border-x border-b border-white/[0.08] flex flex-col items-center justify-between overflow-hidden"
                 >
-                  {/* Camera Hardware Dot Area */}
                   <div className="w-full h-6 flex items-center justify-center">
                     <div className="w-2 h-2 rounded-full bg-[#161B1A] ring-1 ring-white/[0.08] flex items-center justify-center">
                       <div
@@ -139,7 +138,6 @@ export default function ProductDemo() {
                     </div>
                   </div>
 
-                  {/* Animated Biometric Glyph Area Below Hardware Notch */}
                   <AnimatePresence mode="wait">
                     {isExpanded && (
                       <motion.div
@@ -209,7 +207,7 @@ export default function ProductDemo() {
                           </motion.div>
                         )}
 
-                        <span className="mt-1.5 text-[10px] font-medium tracking-wide text-[#F5F5F7]/75">
+                        <span className="mt-1.5 text-[10px] font-medium tracking-wide text-white/75">
                           {stage === 'detected' && 'Face Detected'}
                           {stage === 'scanning' && 'Verifying Liveness'}
                           {stage === 'recognizing' && 'Matching Identity'}
@@ -221,7 +219,7 @@ export default function ProductDemo() {
                 </motion.div>
               </div>
 
-              {/* Lock Screen vs Unlocked Desktop Content */}
+              {/* Lock Screen vs Unlocked Desktop */}
               <AnimatePresence mode="wait">
                 {stage !== 'unlocked' ? (
                   <motion.div
@@ -233,22 +231,20 @@ export default function ProductDemo() {
                     className="absolute inset-0 flex flex-col items-center justify-between pt-20 sm:pt-28 pb-10 px-6"
                   >
                     <div className="text-center">
-                      <p className="text-xs sm:text-sm font-medium text-[#F5F5F7]/70 tracking-wide">
+                      <p className="text-xs sm:text-sm font-medium text-white/75 tracking-wide">
                         Tuesday, December 29
                       </p>
-                      <p className="text-5xl sm:text-7xl font-semibold tracking-tight text-[#F5F5F7] mt-1">
+                      <p className="text-5xl sm:text-7xl font-semibold tracking-tight text-white mt-1">
                         9:41
                       </p>
                     </div>
 
                     <div className="flex flex-col items-center gap-2.5">
-                      <div className="w-11 h-11 rounded-full bg-[#191E1B]/90 border border-white/[0.15] flex items-center justify-center">
-                        <Lock className="w-4 h-4 text-[#F5F5F7]/80" />
+                      <div className="w-11 h-11 rounded-full bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center">
+                        <Lock className="w-4 h-4 text-white/85" />
                       </div>
-                      <span className="text-[12px] font-medium text-[#F5F5F7]/85">
-                        Suman M
-                      </span>
-                      <div className="px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/[0.1] text-[11px] text-[#86868B]">
+                      <span className="text-[12px] font-medium text-white/90">Suman M</span>
+                      <div className="px-4 py-1.5 rounded-full bg-black/35 border border-white/15 text-[11px] text-white/75 backdrop-blur-md">
                         {stage === 'idle'
                           ? 'Wake or press Space to scan'
                           : 'Looking for your face...'}
@@ -264,19 +260,18 @@ export default function ProductDemo() {
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-12"
                   >
-                    <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-[#111411]/85 border border-[#65E6A0]/30 backdrop-blur-xl shadow-2xl">
+                    <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-black/55 border border-[#65E6A0]/35 backdrop-blur-xl shadow-2xl">
                       <Unlock className="w-4 h-4 text-[#65E6A0]" />
-                      <span className="text-sm font-medium text-[#F5F5F7]">
+                      <span className="text-sm font-medium text-white">
                         Welcome back — macOS Desktop Unlocked
                       </span>
                     </div>
 
-                    {/* Minimal macOS Dock Preview */}
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/[0.08] border border-white/[0.12] backdrop-blur-xl">
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/[0.12] border border-white/[0.18] backdrop-blur-xl">
                       <img src="./logo.png" alt="LOOKIN in Dock" className="w-7 h-7 rounded-lg" />
-                      <div className="w-7 h-7 rounded-lg bg-white/[0.12]" />
-                      <div className="w-7 h-7 rounded-lg bg-white/[0.12]" />
-                      <div className="w-7 h-7 rounded-lg bg-white/[0.12]" />
+                      <div className="w-7 h-7 rounded-lg bg-white/[0.16]" />
+                      <div className="w-7 h-7 rounded-lg bg-white/[0.16]" />
+                      <div className="w-7 h-7 rounded-lg bg-white/[0.16]" />
                     </div>
                   </motion.div>
                 )}
@@ -285,8 +280,8 @@ export default function ProductDemo() {
           </div>
 
           {/* MacBook Anodized Aluminum Base */}
-          <div className="relative mx-auto w-[96%] h-3.5 sm:h-4 rounded-b-2xl bg-gradient-to-b from-[#2A2E2C] to-[#151817] border-x border-b border-white/[0.1]">
-            <div className="mx-auto w-24 h-1.5 rounded-b-lg bg-[#0B0D0E]/70" />
+          <div className="relative mx-auto w-[96%] h-3.5 sm:h-4 rounded-b-2xl bg-gradient-to-b from-[#D2D4D8] to-[#A6A9B0] dark:from-[#2A2E2C] dark:to-[#151817] border-x border-b border-black/10 dark:border-white/[0.1]">
+            <div className="mx-auto w-24 h-1.5 rounded-b-lg bg-black/15 dark:bg-[#0B0D0E]/70" />
           </div>
         </motion.div>
 
@@ -302,8 +297,8 @@ export default function ProductDemo() {
                   onClick={() => handleSelectStage(idx)}
                   className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 ${
                     active
-                      ? 'bg-[#65E6A0]/15 text-[#65E6A0] border border-[#65E6A0]/40'
-                      : 'bg-[#111411] text-[#86868B] border border-white/[0.07] hover:text-[#F5F5F7]'
+                      ? 'bg-[#007AFF] text-white dark:bg-[#65E6A0]/15 dark:text-[#65E6A0] border border-[#007AFF] dark:border-[#65E6A0]/40'
+                      : 'bg-[#F5F5F7] text-[#6E6E73] border border-black/[0.06] hover:text-[#1D1D1F] dark:bg-[#111411] dark:text-[#86868B] dark:border-white/[0.07] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
                   {item.label}
@@ -313,13 +308,13 @@ export default function ProductDemo() {
             <button
               type="button"
               onClick={handleReplay}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-[#191E1B] text-[#F5F5F7] border border-white/[0.1] hover:border-[#55DFFF]/40 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-[#1D1D1F] text-white dark:bg-[#191E1B] dark:text-[#F5F5F7] border border-black/10 dark:border-white/[0.1] hover:opacity-90 transition-opacity"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-[#55DFFF]" />
+              <RotateCcw className="w-3.5 h-3.5 text-[#5AC8FA]" />
               Replay
             </button>
           </div>
-          <p className="text-[12px] text-[#86868B]">
+          <p className="text-[12px] text-[#6E6E73] dark:text-[#86868B]">
             Interactive visual simulation of the macOS lock-screen sequence — not live authentication.
           </p>
         </div>

@@ -42,69 +42,78 @@ export default function Features() {
   };
 
   return (
-    <section id="features" className="relative py-20 sm:py-28 px-6 bg-[#080A0B]">
-      <div className="max-w-6xl mx-auto space-y-28 sm:space-y-40">
+    <section
+      id="features"
+      className="relative py-20 sm:py-28 px-6 bg-white dark:bg-[#080A0B] transition-colors duration-300"
+    >
+      <div className="max-w-6xl mx-auto space-y-28 sm:space-y-36">
         {/* FEATURE 1: Your face stays yours. */}
         <motion.div
           {...fadeUp}
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
         >
           <div className="lg:col-span-5 space-y-5">
-            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#65E6A0]">
+            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#007AFF] dark:text-[#65E6A0]">
               01 · LOCAL PRIVACY
             </p>
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#F5F5F7]">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#1D1D1F] dark:text-[#F5F5F7]">
               Your face stays yours.
             </h2>
-            <p className="text-[17px] leading-relaxed text-[#86868B]">
+            <p className="text-[17px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
               Every camera frame is analyzed strictly in volatile memory and discarded the
               instant recognition finishes. LOOKIN converts your 9 enrollment angles into
               encrypted mathematical embeddings—never saving a single photograph to disk or
               transmitting a byte over the network.
             </p>
-            <div className="pt-2 flex flex-wrap gap-3 text-[13px] text-[#F5F5F7]/85">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111411] border border-white/[0.08]">
-                <CloudOff className="w-3.5 h-3.5 text-[#65E6A0]" /> Zero Cloud Calls
+            <div className="pt-2 flex flex-wrap gap-3 text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]/85">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.08]">
+                <CloudOff className="w-3.5 h-3.5 text-[#007AFF] dark:text-[#65E6A0]" /> Zero Cloud Calls
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111411] border border-white/[0.08]">
-                <Lock className="w-3.5 h-3.5 text-[#55DFFF]" /> AES-256-GCM Vault
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.08]">
+                <Lock className="w-3.5 h-3.5 text-[#30D158] dark:text-[#55DFFF]" /> AES-256-GCM Vault
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="glass-panel glass-card-hover rounded-[28px] p-7 sm:p-9">
+            <div className="apple-panel rounded-[28px] p-7 sm:p-9">
               <div className="flex items-center justify-between mb-7">
-                <span className="text-[12px] font-medium tracking-wider uppercase text-[#86868B]">
+                <span className="text-[12px] font-medium tracking-wider uppercase text-[#6E6E73] dark:text-[#86868B]">
                   In-Memory Biometric Pipeline
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#65E6A0] px-2.5 py-1 rounded-full bg-[#65E6A0]/10 border border-[#65E6A0]/25">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#65E6A0]" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1E9E3E] dark:text-[#65E6A0] px-2.5 py-1 rounded-full bg-[#30D158]/12 border border-[#30D158]/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#30D158] dark:bg-[#65E6A0]" />
                   Offline Verified
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-2xl bg-[#111411] border border-white/[0.07] p-5">
-                  <Camera className="w-5 h-5 text-[#55DFFF] mb-4" />
-                  <h3 className="text-[14px] font-semibold text-[#F5F5F7]">1. RAM Capture</h3>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#86868B]">
+                <div className="rounded-2xl bg-white dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.07] p-5">
+                  <Camera className="w-5 h-5 text-[#007AFF] dark:text-[#55DFFF] mb-4" />
+                  <h3 className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    1. RAM Capture
+                  </h3>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
                     720p HD buffer read in memory with zero disk writes.
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#111411] border border-[#65E6A0]/25 p-5">
-                  <KeyRound className="w-5 h-5 text-[#65E6A0] mb-4" />
-                  <h3 className="text-[14px] font-semibold text-[#F5F5F7]">2. Encrypted Vector</h3>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#86868B]">
-                    Sealed in <code className="text-[#65E6A0]">identities.enc</code> behind Touch ID.
+                <div className="rounded-2xl bg-white dark:bg-[#111411] border border-[#007AFF]/25 dark:border-[#65E6A0]/25 p-5">
+                  <KeyRound className="w-5 h-5 text-[#28CD41] dark:text-[#65E6A0] mb-4" />
+                  <h3 className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    2. Encrypted Vector
+                  </h3>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
+                    Sealed in <code className="text-[#007AFF] dark:text-[#65E6A0]">identities.enc</code> behind Touch ID.
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#111411] border border-white/[0.07] p-5">
-                  <Trash2 className="w-5 h-5 text-[#86868B] mb-4" />
-                  <h3 className="text-[14px] font-semibold text-[#F5F5F7]">3. Frame Purged</h3>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#86868B]">
+                <div className="rounded-2xl bg-white dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.07] p-5">
+                  <Trash2 className="w-5 h-5 text-[#6E6E73] dark:text-[#86868B] mb-4" />
+                  <h3 className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    3. Frame Purged
+                  </h3>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
                     Raw pixels dropped immediately after vector extraction.
                   </p>
                 </div>
@@ -119,17 +128,17 @@ export default function Features() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
         >
           <div className="lg:col-span-7 order-2 lg:order-1">
-            <div className="glass-panel glass-card-hover rounded-[28px] p-7 sm:p-9 space-y-6">
+            <div className="apple-panel rounded-[28px] p-7 sm:p-9 space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-[12px] font-medium uppercase tracking-wider text-[#86868B]">
+                  <p className="text-[12px] font-medium uppercase tracking-wider text-[#6E6E73] dark:text-[#86868B]">
                     Strict Biometric v2.1 Engine
                   </p>
-                  <p className="text-[15px] font-semibold text-[#F5F5F7] mt-0.5">
+                  <p className="text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mt-0.5">
                     Multi-Channel Fusion · Accelerate vDSP
                   </p>
                 </div>
-                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[#55DFFF]/10 text-[#55DFFF] border border-[#55DFFF]/25">
+                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#007AFF]/10 dark:bg-[#55DFFF]/10 text-[#007AFF] dark:text-[#55DFFF] border border-[#007AFF]/20 dark:border-[#55DFFF]/25">
                   3-Frame Lock
                 </span>
               </div>
@@ -141,31 +150,33 @@ export default function Features() {
                     weight: '40% weight',
                     floor: 'Floor >= 0.50',
                     score: 88,
-                    color: 'from-[#65E6A0] to-[#55DFFF]',
+                    color: 'from-[#007AFF] to-[#5AC8FA] dark:from-[#65E6A0] dark:to-[#55DFFF]',
                   },
                   {
                     name: 'Center-Weighted 6x6 Facial HOG Texture',
                     weight: '40% weight',
                     floor: 'Floor >= 0.58',
                     score: 84,
-                    color: 'from-[#55DFFF] to-[#65E6A0]',
+                    color: 'from-[#5AC8FA] to-[#30D158] dark:from-[#55DFFF] dark:to-[#65E6A0]',
                   },
                   {
                     name: '24-D Euclidean Facial Geometry',
                     weight: '20% weight',
                     floor: 'Floor >= 0.56',
                     score: 91,
-                    color: 'from-[#65E6A0] to-[#65E6A0]',
+                    color: 'from-[#30D158] to-[#007AFF] dark:from-[#65E6A0] dark:to-[#65E6A0]',
                   },
                 ].map((channel) => (
                   <div key={channel.name} className="space-y-2">
                     <div className="flex items-center justify-between text-[13px]">
-                      <span className="font-medium text-[#F5F5F7]">{channel.name}</span>
-                      <span className="font-mono text-[11.5px] text-[#86868B]">
+                      <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        {channel.name}
+                      </span>
+                      <span className="font-mono text-[11.5px] text-[#6E6E73] dark:text-[#86868B]">
                         {channel.weight} · {channel.floor}
                       </span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-[#111411] overflow-hidden border border-white/[0.06]">
+                    <div className="h-2 w-full rounded-full bg-black/[0.06] dark:bg-[#111411] overflow-hidden border border-black/[0.04] dark:border-white/[0.06]">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${channel.score}%` }}
@@ -178,28 +189,30 @@ export default function Features() {
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#86868B]">
+              <div className="pt-3 border-t border-black/[0.07] dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#6E6E73] dark:text-[#86868B]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Cpu className="w-3.5 h-3.5 text-[#55DFFF]" />
+                  <Cpu className="w-3.5 h-3.5 text-[#007AFF] dark:text-[#55DFFF]" />
                   Hardware SIMD via Apple Accelerate vDSP
                 </span>
-                <span className="font-mono text-[#65E6A0]">Core Region 1.45x Weighted</span>
+                <span className="font-mono font-medium text-[#1E9E3E] dark:text-[#65E6A0]">
+                  Core Region 1.45x Weighted
+                </span>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5 order-1 lg:order-2 space-y-5">
-            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#55DFFF]">
+            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#007AFF] dark:text-[#55DFFF]">
               02 · BIOMETRIC PRECISION
             </p>
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#F5F5F7]">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#1D1D1F] dark:text-[#F5F5F7]">
               Engineered for recognition.
             </h2>
-            <p className="text-[17px] leading-relaxed text-[#86868B]">
+            <p className="text-[17px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
               Single-vector models can be fooled by lighting or similar faces. LOOKIN's
               Strict Biometric v2.1 engine fuses zero-mean Apple Vision FeaturePrints,
               center-weighted 6×6 Facial HOG texture, and 24-dimensional facial geometry—all
-              accelerated with Apple <code className="text-[#F5F5F7]">vDSP</code> SIMD math
+              accelerated with Apple <code className="text-[#1D1D1F] dark:text-[#F5F5F7]">vDSP</code> SIMD math
               and protected by hard per-channel floors.
             </p>
           </div>
@@ -211,13 +224,13 @@ export default function Features() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
         >
           <div className="lg:col-span-5 space-y-5">
-            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#65E6A0]">
+            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#007AFF] dark:text-[#65E6A0]">
               03 · ANTI-SPOOF LIVENESS
             </p>
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#F5F5F7]">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#1D1D1F] dark:text-[#F5F5F7]">
               Security beyond recognition.
             </h2>
-            <p className="text-[17px] leading-relaxed text-[#86868B]">
+            <p className="text-[17px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
               A matching face alone is never enough. LOOKIN runs a multi-cue liveness
               engine over a rolling frame window alongside a strict five-gate authentication
               pipeline—rejecting phone bezels and screen glare while confirming real blinks
@@ -226,26 +239,26 @@ export default function Features() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="glass-panel glass-card-hover rounded-[28px] p-7 sm:p-9 space-y-6">
+            <div className="apple-panel rounded-[28px] p-7 sm:p-9 space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-[#111411] border border-white/[0.07] p-5">
-                  <div className="flex items-center gap-2 text-[#FF6961] text-[12px] font-semibold uppercase tracking-wider mb-3">
+                <div className="rounded-2xl bg-white dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.07] p-5">
+                  <div className="flex items-center gap-2 text-[#FF3B30] dark:text-[#FF6961] text-[12px] font-semibold uppercase tracking-wider mb-3">
                     <ShieldAlert className="w-4 h-4" />
                     Deny Cues (Instant Reject)
                   </div>
-                  <ul className="space-y-2 text-[13px] text-[#86868B]">
+                  <ul className="space-y-2 text-[13px] text-[#6E6E73] dark:text-[#86868B]">
                     <li>• Rectangular phone &amp; tablet bezel framing</li>
                     <li>• Specular display glare &amp; flat screen luminance</li>
                     <li>• Blur &amp; low-sharpness spoof artifacts</li>
                   </ul>
                 </div>
 
-                <div className="rounded-2xl bg-[#111411] border border-[#65E6A0]/25 p-5">
-                  <div className="flex items-center gap-2 text-[#65E6A0] text-[12px] font-semibold uppercase tracking-wider mb-3">
+                <div className="rounded-2xl bg-white dark:bg-[#111411] border border-[#30D158]/25 p-5">
+                  <div className="flex items-center gap-2 text-[#1E9E3E] dark:text-[#65E6A0] text-[12px] font-semibold uppercase tracking-wider mb-3">
                     <Eye className="w-4 h-4" />
                     Confirm Cues (Live Presence)
                   </div>
-                  <ul className="space-y-2 text-[13px] text-[#86868B]">
+                  <ul className="space-y-2 text-[13px] text-[#6E6E73] dark:text-[#86868B]">
                     <li>• Natural eye-aspect-ratio blink close → reopen</li>
                     <li>• True 3D nose-vs-eye midpoint parallax</li>
                     <li>• Continuous multi-frame temporal coherence</li>
@@ -254,8 +267,8 @@ export default function Features() {
               </div>
 
               {/* Five-Gate Pipeline */}
-              <div className="rounded-2xl bg-[#0B0E0C] border border-white/[0.07] p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#86868B] mb-3.5">
+              <div className="rounded-2xl bg-white dark:bg-[#0B0E0C] border border-black/[0.06] dark:border-white/[0.07] p-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6E6E73] dark:text-[#86868B] mb-3.5">
                   Five-Gate Authentication Pipeline
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
@@ -268,10 +281,12 @@ export default function Features() {
                   ].map((gate, i) => (
                     <div
                       key={gate}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#191E1B] border border-[#65E6A0]/20"
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F5F5F7] dark:bg-[#191E1B] border border-black/[0.05] dark:border-[#65E6A0]/20"
                     >
-                      <span className="text-[10px] font-mono text-[#55DFFF]">0{i + 1}</span>
-                      <span className="text-[12px] font-medium text-[#F5F5F7] truncate">
+                      <span className="text-[10px] font-mono font-semibold text-[#007AFF] dark:text-[#55DFFF]">
+                        0{i + 1}
+                      </span>
+                      <span className="text-[12px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
                         {gate}
                       </span>
                     </div>
@@ -288,20 +303,19 @@ export default function Features() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
         >
           <div className="lg:col-span-7 order-2 lg:order-1">
-            <div className="glass-panel glass-card-hover rounded-[28px] p-6 sm:p-8 space-y-5">
-              {/* Interactive Native macOS Settings Preview */}
+            <div className="apple-panel rounded-[28px] p-6 sm:p-8 space-y-5">
               <div className="flex items-center justify-between">
-                <span className="text-[12px] font-medium uppercase tracking-wider text-[#86868B]">
+                <span className="text-[12px] font-medium uppercase tracking-wider text-[#6E6E73] dark:text-[#86868B]">
                   Native SwiftUI Settings Preview
                 </span>
-                <div className="inline-flex items-center p-1 rounded-full bg-[#111411] border border-white/[0.09]">
+                <div className="inline-flex items-center p-1 rounded-full bg-white dark:bg-[#111411] border border-black/[0.08] dark:border-white/[0.09]">
                   <button
                     type="button"
                     onClick={() => setSettingsPreviewDark(false)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-medium transition-colors ${
                       !settingsPreviewDark
-                        ? 'bg-[#F5F5F7] text-[#080A0B]'
-                        : 'text-[#86868B] hover:text-[#F5F5F7]'
+                        ? 'bg-[#007AFF] text-white'
+                        : 'text-[#6E6E73] dark:text-[#86868B]'
                     }`}
                   >
                     <Sun className="w-3 h-3" />
@@ -312,8 +326,8 @@ export default function Features() {
                     onClick={() => setSettingsPreviewDark(true)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-medium transition-colors ${
                       settingsPreviewDark
-                        ? 'bg-[#2A2F2C] text-[#F5F5F7]'
-                        : 'text-[#86868B] hover:text-[#F5F5F7]'
+                        ? 'bg-[#1D1D1F] text-white dark:bg-[#2A2F2C]'
+                        : 'text-[#6E6E73] dark:text-[#86868B]'
                     }`}
                   >
                     <Moon className="w-3 h-3" />
@@ -322,7 +336,6 @@ export default function Features() {
                 </div>
               </div>
 
-              {/* macOS System Settings Window Mockup */}
               <div
                 className={`rounded-2xl overflow-hidden border transition-colors duration-300 ${
                   settingsPreviewDark
@@ -331,7 +344,6 @@ export default function Features() {
                 }`}
               >
                 <div className="grid grid-cols-12 min-h-[230px]">
-                  {/* Sidebar */}
                   <div
                     className={`col-span-4 p-3.5 border-r space-y-1.5 ${
                       settingsPreviewDark
@@ -366,7 +378,6 @@ export default function Features() {
                     ))}
                   </div>
 
-                  {/* Detail Canvas */}
                   <div className="col-span-8 p-4 space-y-3">
                     <div
                       className={`rounded-xl p-3.5 border flex items-center justify-between ${
@@ -416,24 +427,24 @@ export default function Features() {
           </div>
 
           <div className="lg:col-span-5 order-1 lg:order-2 space-y-5">
-            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#55DFFF]">
+            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#007AFF] dark:text-[#55DFFF]">
               04 · NATIVE MACOS CRAFT
             </p>
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#F5F5F7]">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#1D1D1F] dark:text-[#F5F5F7]">
               Made for the Mac.
             </h2>
-            <p className="text-[17px] leading-relaxed text-[#86868B]">
+            <p className="text-[17px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
               Zero Electron bloat. Built from the ground up in Swift 6 and SwiftUI with a
               hardware-matched Dynamic Island HUD, native Light and Dark macOS System
               Settings appearance, automatic Edge Light for dark rooms, and tactile
               trackpad haptics.
             </p>
-            <div className="pt-2 flex flex-wrap gap-3 text-[13px] text-[#F5F5F7]/85">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111411] border border-white/[0.08]">
-                <Monitor className="w-3.5 h-3.5 text-[#55DFFF]" /> Notch &amp; Notchless Displays
+            <div className="pt-2 flex flex-wrap gap-3 text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7]/85">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.08]">
+                <Monitor className="w-3.5 h-3.5 text-[#007AFF] dark:text-[#55DFFF]" /> Notch &amp; Notchless Displays
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111411] border border-white/[0.08]">
-                <Layers className="w-3.5 h-3.5 text-[#65E6A0]" /> Pure SwiftUI
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.08]">
+                <Layers className="w-3.5 h-3.5 text-[#30D158] dark:text-[#65E6A0]" /> Pure SwiftUI
               </span>
             </div>
           </div>
@@ -445,13 +456,13 @@ export default function Features() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
         >
           <div className="lg:col-span-5 space-y-5">
-            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#65E6A0]">
+            <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-[#007AFF] dark:text-[#65E6A0]">
               05 · MULTI-IDENTITY &amp; TRUSTED PLACES
             </p>
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#F5F5F7]">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#1D1D1F] dark:text-[#F5F5F7]">
               Your identities. Your control.
             </h2>
-            <p className="text-[17px] leading-relaxed text-[#86868B]">
+            <p className="text-[17px] leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
               Enroll multiple appearances—everyday, with glasses, or low-light—and toggle
               each profile on or off in a click. Pair it with Trusted Places so Face Unlock
               runs automatically on your home or office Wi-Fi and pauses everywhere else.
@@ -459,26 +470,28 @@ export default function Features() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="glass-panel glass-card-hover rounded-[28px] p-7 sm:p-9 space-y-5">
+            <div className="apple-panel rounded-[28px] p-7 sm:p-9 space-y-5">
               <div className="space-y-3">
                 {identities.map((id, idx) => (
                   <div
                     key={id.name}
-                    className="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#111411] border border-white/[0.07]"
+                    className="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white dark:bg-[#111411] border border-black/[0.06] dark:border-white/[0.07]"
                   >
                     <div className="flex items-center gap-3.5">
                       <div
                         className={`w-9 h-9 rounded-full flex items-center justify-center border ${
                           id.enabled
-                            ? 'bg-[#65E6A0]/15 border-[#65E6A0]/35 text-[#65E6A0]'
-                            : 'bg-white/[0.04] border-white/[0.08] text-[#86868B]'
+                            ? 'bg-[#30D158]/15 border-[#30D158]/35 text-[#1E9E3E] dark:text-[#65E6A0]'
+                            : 'bg-black/[0.04] dark:bg-white/[0.04] border-black/[0.07] dark:border-white/[0.08] text-[#6E6E73] dark:text-[#86868B]'
                         }`}
                       >
                         <UserCheck className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="text-[14px] font-medium text-[#F5F5F7]">{id.name}</p>
-                        <p className="text-[12px] text-[#86868B]">{id.detail}</p>
+                        <p className="text-[14px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                          {id.name}
+                        </p>
+                        <p className="text-[12px] text-[#6E6E73] dark:text-[#86868B]">{id.detail}</p>
                       </div>
                     </div>
 
@@ -489,24 +502,25 @@ export default function Features() {
                       aria-label={`Toggle ${id.name}`}
                       onClick={() => toggleIdentity(idx)}
                       className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-200 flex items-center ${
-                        id.enabled ? 'bg-[#65E6A0] justify-end' : 'bg-white/[0.14] justify-start'
+                        id.enabled
+                          ? 'bg-[#34C759] dark:bg-[#65E6A0] justify-end'
+                          : 'bg-black/[0.14] dark:bg-white/[0.14] justify-start'
                       }`}
                     >
-                      <span className="w-5 h-5 rounded-full bg-[#080A0B] shadow" />
+                      <span className="w-5 h-5 rounded-full bg-white dark:bg-[#080A0B] shadow" />
                     </button>
                   </div>
                 ))}
               </div>
 
-              {/* Trusted Places Wi-Fi Bar */}
-              <div className="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-[#0D1210] border border-[#55DFFF]/20">
+              <div className="flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white dark:bg-[#0D1210] border border-[#007AFF]/20 dark:border-[#55DFFF]/20">
                 <div className="flex items-center gap-3">
-                  <Wifi className="w-4 h-4 text-[#55DFFF]" />
+                  <Wifi className="w-4 h-4 text-[#007AFF] dark:text-[#55DFFF]" />
                   <div>
-                    <p className="text-[13.5px] font-medium text-[#F5F5F7]">
+                    <p className="text-[13.5px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                       Trusted Places Policy
                     </p>
-                    <p className="text-[12px] text-[#86868B]">
+                    <p className="text-[12px] text-[#6E6E73] dark:text-[#86868B]">
                       {trustedOnly
                         ? 'Active on Home_5G & Studio_WiFi · Paused on public networks'
                         : 'Active on all networks'}
@@ -516,7 +530,7 @@ export default function Features() {
                 <button
                   type="button"
                   onClick={() => setTrustedOnly((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-medium bg-[#55DFFF]/12 text-[#55DFFF] border border-[#55DFFF]/30 hover:bg-[#55DFFF]/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-medium bg-[#007AFF]/10 dark:bg-[#55DFFF]/12 text-[#007AFF] dark:text-[#55DFFF] border border-[#007AFF]/25 dark:border-[#55DFFF]/30 hover:opacity-85 transition-opacity"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
                   {trustedOnly ? 'Trusted Only' : 'Any Wi-Fi'}

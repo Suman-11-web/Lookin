@@ -1,4 +1,5 @@
-import Navbar from './components/Navbar';
+import { useEffect, useState } from 'react';
+import FloatingNav from './components/FloatingNav';
 import Hero from './components/Hero';
 import ProductDemo from './components/ProductDemo';
 import Features from './components/Features';
@@ -9,11 +10,31 @@ import Download from './components/Download';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    const saved = window.localStorage.getItem('lookin-theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    window.localStorage.setItem('lookin-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
   return (
-    <div className="min-h-screen bg-[#080A0B] text-[#F5F5F7]">
-      <Navbar />
+    <div className="min-h-screen bg-white text-[#1D1D1F] dark:bg-[#080A0B] dark:text-[#F5F5F7] transition-colors duration-300">
+      <FloatingNav theme={theme} onToggleTheme={toggleTheme} />
       <main>
-        <Hero />
+        <Hero theme={theme} />
         <ProductDemo />
         <Features />
         <Security />
@@ -21,7 +42,7 @@ export default function App() {
         <FAQ />
         <Download />
       </main>
-      <Footer />
+      <Footer theme={theme} />
     </div>
   );
 }
