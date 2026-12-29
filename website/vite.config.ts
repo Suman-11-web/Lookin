@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const DEFAULT_APP_VERSION = '1.2.5';
+const DEFAULT_SITE_URL = 'https://lookinofficial.vercel.app';
 const GITHUB_REPO = 'https://github.com/Suman-11-web/Lookin';
 const DEFAULT_DOWNLOAD_URL =
   'https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg';
@@ -16,7 +17,7 @@ function resolveSiteUrl(env: Record<string, string>): string {
   if (vercelProd) return `https://${vercelProd.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
   const vercelPreview = process.env.VERCEL_URL?.trim();
   if (vercelPreview) return `https://${vercelPreview.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
-  return '';
+  return DEFAULT_SITE_URL;
 }
 
 function lookinSeoPlugin(env: Record<string, string>): Plugin {

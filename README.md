@@ -28,6 +28,7 @@ Unlock your Mac with a glance—pure Swift 6, hardware-fitted Dynamic Island HUD
 </p>
 
 <p>
+  <a href="https://lookinofficial.vercel.app/">Website</a> &nbsp;·&nbsp;
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#how-it-works">How It Works</a> &nbsp;·&nbsp;
   <a href="#privacy--security">Privacy & Security</a> &nbsp;·&nbsp;
