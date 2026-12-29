@@ -1,0 +1,105 @@
+name: Build & Release Lookin macOS DMG
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.0.0)"
+        required: false
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-dmg:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="${{ github.event.inputs.version || '1.0.0' }}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build Universal Binary (Apple Silicon + Intel)
+        run: |
+          mkdir -p build
+          SDK_PATH="$(xcrun --show-sdk-path)"
+          SWIFT_FILES=()
+          while IFS= read -r file; do
+            SWIFT_FILES+=("$file")
+          done < <(find Sources/Lookin -name "*.swift" | sort)
+
+          COMMON_FLAGS=(
+            -O
+            -parse-as-library
+            -swift-version 6
+            -sdk "$SDK_PATH"
+            -framework AppKit
+            -framework SwiftUI
+            -framework AVFoundation
+            -framework Vision
+            -framework CoreML
+            -framework CryptoKit
+            -framework LocalAuthentication
+            -framework Security
+            -framework CoreWLAN
+            -framework CoreLocation
+            -framework CoreGraphics
+            -framework Accelerate
+          )
+
+          echo "==> Compiling arm64..."
+          swiftc "${COMMON_FLAGS[@]}" -target arm64-apple-macosx14.0 -o build/Lookin-arm64 "${SWIFT_FILES[@]}"
+
+          echo "==> Compiling x86_64..."
+          swiftc "${COMMON_FLAGS[@]}" -target x86_64-apple-macosx14.0 -o build/Lookin-x86_64 "${SWIFT_FILES[@]}"
+
+          echo "==> Creating Universal Binary..."
+          lipo -create -output build/Lookin build/Lookin-arm64 build/Lookin-x86_64
+          lipo -info build/Lookin
+
+      - name: Package Lookin.app & DMG
+        run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          APP_BUNDLE="build/Lookin.app"
+          rm -rf "$APP_BUNDLE"
+          mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
+
+          cp build/Lookin "$APP_BUNDLE/Contents/MacOS/Lookin"
+          cp Resources/Info.plist "$APP_BUNDLE/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP_BUNDLE/Contents/Info.plist"
+
+          if [[ -d "Resources/Models" ]]; then
+            cp -R Resources/Models "$APP_BUNDLE/Contents/Resources/"
+          fi
+
+          # Ad-hoc sign (swap with Developer ID cert via secrets if notarizing later)
+          codesign --force --deep --sign - "$APP_BUNDLE"
+
+          chmod +x scripts/build_dmg.sh
+          bash scripts/build_dmg.sh "$VERSION"
+
+      - name: Upload DMG Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lookin-${{ steps.meta.outputs.version }}-macOS-Universal
+          path: build/Lookin-${{ steps.meta.outputs.version }}.dmg
+
+      - name: Publish GitHub Release (on tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/Lookin-${{ steps.meta.outputs.version }}.dmg
+          generate_release_notes: true
