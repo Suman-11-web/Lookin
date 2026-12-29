@@ -12,7 +12,7 @@
 Unlock your Mac with a glance—pure Swift 6, hardware-fitted Dynamic Island HUD, and zero cloud dependencies.</p>
 
 <p>
-  <img src="Resources/assets/badge-version.svg" alt="Release v1.2.4" />
+  <a href="https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg"><img src="Resources/assets/badge-version.svg" alt="Release v1.2.5" /></a>
   <img src="Resources/assets/badge-macos.svg" alt="macOS 14.0+" />
   <img src="Resources/assets/badge-arch.svg" alt="Universal Binary" />
   <img src="Resources/assets/badge-swift.svg" alt="Built with Swift 6" />
@@ -22,8 +22,8 @@ Unlock your Mac with a glance—pure Swift 6, hardware-fitted Dynamic Island HUD
 <br>
 
 <p>
-  <a href="#installation">
-    <img src="Resources/assets/download-macos.svg" alt="Download for macOS" width="214" />
+  <a href="https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg">
+    <img src="Resources/assets/download-macos.svg" alt="Download Lookin v1.2.5 for macOS" width="214" />
   </a>
 </p>
 
@@ -138,7 +138,7 @@ Lookin never enters your password on a face match alone. Every unlock must clear
 - Built-in FaceTime HD camera or external USB webcam
 
 ### Install via Universal DMG
-1. Open the **Releases** section of this repository and download the latest **`Lookin-*.dmg`**.
+1. Download the latest Universal installer directly: [**Lookin-1.2.5.dmg**](https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg) *(Apple Silicon & Intel)*.
 2. Open the `.dmg` and drag **Lookin.app** into `/Applications`.
 3. Clear the macOS Gatekeeper quarantine flag on first launch (required for ad-hoc signed open-source builds):
    ```bash
@@ -174,9 +174,9 @@ chmod +x scripts/build_app.sh scripts/build_dmg.sh
 open build/Lookin.app
 ```
 
-To build a distributable `.dmg` locally:
+To build a distributable Universal `.dmg` locally:
 ```bash
-SKIP_APP_BUILD=1 bash scripts/build_dmg.sh 1.2.4
+bash scripts/build_universal.sh 1.2.5
 ```
 
 ---
