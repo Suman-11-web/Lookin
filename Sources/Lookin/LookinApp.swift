@@ -80,6 +80,10 @@ struct LookinApp: App {
 final class LookinAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
+        if let iconURL = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+           let iconImage = NSImage(contentsOf: iconURL) {
+            NSApp.applicationIconImage = iconImage
+        }
         let mode = SettingsStore.shared.settings.appearanceMode
         NSApp.appearance = NSAppearance(named: mode == .light ? .aqua : .darkAqua)
         LookinCoordinator.shared.startServices()
