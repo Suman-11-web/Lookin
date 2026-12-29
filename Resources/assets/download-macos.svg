@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="42" viewBox="0 0 214 42" role="img" aria-label="Download Lookin for macOS">
+  <defs>
+    <linearGradient id="appleBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E9BFF"/>
+      <stop offset="100%" stop-color="#007AFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="213" height="41" rx="11" fill="url(#appleBlue)" stroke="#5AC8FA" stroke-opacity="0.45" stroke-width="1"/>
+  <g transform="translate(24, 12.5)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.5 2v10"/>
+    <path d="M4.5 8.5L8.5 12.5L12.5 8.5"/>
+    <path d="M2.5 15.5h12"/>
+  </g>
+  <text x="119" y="25.5" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="-0.1" text-anchor="middle">Download for macOS</text>
+</svg>
