@@ -4,3 +4,5 @@ build/
 *.dmg
 *.xcworkspace
 *.xcuserdata
+website/node_modules/
+website/dist/
