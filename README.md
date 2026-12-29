@@ -25,3 +25,6 @@ open build/Lookin.app
 
 ## Security Note
 Mac webcams are 2D RGB cameras without TrueDepth infrared depth sensors. Lookin is designed as a fast, privacy-preserving convenience layer and does not replace hardware Touch ID.
+
+## License
+Lookin is released under the [MIT License](LICENSE).
