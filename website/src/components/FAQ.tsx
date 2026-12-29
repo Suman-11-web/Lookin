@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+import { APP_VERSION } from '../config/release';
 
 const faqs = [
   {
@@ -9,7 +10,7 @@ const faqs = [
   },
   {
     q: 'Does LOOKIN work on both Apple Silicon and Intel Macs?',
-    a: 'Yes. Lookin v1.2.5 ships as a macOS Universal Binary supporting both Apple Silicon (arm64) and Intel (x86_64) Macs running macOS 14.0 Sonoma or later.',
+    a: `Yes. Lookin v${APP_VERSION} ships as a macOS Universal Binary supporting both Apple Silicon (arm64) and Intel (x86_64) Macs running macOS 14.0 Sonoma or later.`,
   },
   {
     q: 'What if my Mac does not have a notch?',

@@ -1,9 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Download, Moon, Sun } from 'lucide-react';
-
-const GITHUB_URL = 'https://github.com/Suman-11-web/Lookin';
-const DIRECT_DMG_URL =
-  'https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg';
+import { DOWNLOAD_URL, GITHUB_REPO } from '../config/release';
 
 interface FloatingNavProps {
   theme: 'light' | 'dark';
@@ -28,7 +25,7 @@ export default function FloatingNav({ theme, onToggleTheme }: FloatingNavProps) 
 
           <div className="pointer-events-auto flex items-center gap-2">
             <a
-              href={GITHUB_URL}
+              href={GITHUB_REPO}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white/18 dark:bg-black/35 backdrop-blur-xl border border-white/30 dark:border-white/12 text-white text-[12.5px] font-medium hover:bg-white/28 transition-colors"
@@ -102,7 +99,7 @@ export default function FloatingNav({ theme, onToggleTheme }: FloatingNavProps) 
 
             {/* Primary Direct DMG Download CTA — Bulletproof hover contrast */}
             <a
-              href={DIRECT_DMG_URL}
+              href={DOWNLOAD_URL}
               className="btn-download-primary inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-[12.5px] sm:text-[13px] font-semibold"
             >
               <Download className="w-3.5 h-3.5" />

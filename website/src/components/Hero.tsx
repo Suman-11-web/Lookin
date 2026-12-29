@@ -2,10 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Download, ShieldCheck } from 'lucide-react';
 import BubbleBackdrop from './BubbleBackdrop';
-
-const GITHUB_URL = 'https://github.com/Suman-11-web/Lookin';
-const DIRECT_DMG_URL =
-  'https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg';
+import { APP_VERSION, DOWNLOAD_URL, GITHUB_REPO } from '../config/release';
 
 interface HeroProps {
   theme: 'light' | 'dark';
@@ -49,7 +46,7 @@ export default function Hero({ theme }: HeroProps) {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#65E6A0] shadow-[0_0_8px_#65E6A0]" />
           <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-white">
-            INTRODUCING LOOKIN · v1.2.5 UNIVERSAL
+            INTRODUCING LOOKIN · v{APP_VERSION} UNIVERSAL
           </span>
         </motion.div>
 
@@ -84,14 +81,14 @@ export default function Hero({ theme }: HeroProps) {
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5"
         >
           <a
-            href={DIRECT_DMG_URL}
+            href={DOWNLOAD_URL}
             className="btn-download-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[15px] font-semibold w-full sm:w-auto"
           >
             <Download className="w-4 h-4" />
             Download for macOS
           </a>
           <a
-            href={GITHUB_URL}
+            href={GITHUB_REPO}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-[15px] font-semibold text-white bg-white/18 backdrop-blur-xl border border-white/40 hover:bg-white/28 transition-all duration-300 w-full sm:w-auto"

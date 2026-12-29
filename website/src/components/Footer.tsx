@@ -1,12 +1,13 @@
 import { ArrowUpRight, Download } from 'lucide-react';
 import BubbleBackdrop from './BubbleBackdrop';
-
-const GITHUB_REPO = 'https://github.com/Suman-11-web/Lookin';
-const GITHUB_RELEASES = [GITHUB_REPO, 'releases'].join('/');
-const GITHUB_DOCS = `${GITHUB_REPO}#readme`;
-const GITHUB_LICENSE = [GITHUB_REPO, 'blob', 'main', 'LICENSE'].join('/');
-const DIRECT_DMG_URL =
-  'https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg';
+import {
+  APP_VERSION,
+  DOWNLOAD_URL,
+  GITHUB_DOCS,
+  GITHUB_LICENSE,
+  GITHUB_RELEASES,
+  GITHUB_REPO,
+} from '../config/release';
 
 interface FooterProps {
   theme: 'light' | 'dark';
@@ -45,11 +46,11 @@ export default function Footer({ theme }: FooterProps) {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={DIRECT_DMG_URL}
+              href={DOWNLOAD_URL}
               className="btn-download-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[13.5px] font-semibold"
             >
               <Download className="w-3.5 h-3.5" />
-              Download Lookin v1.2.5 (.dmg)
+              Download Lookin v{APP_VERSION} (.dmg)
             </a>
             <a
               href={GITHUB_REPO}

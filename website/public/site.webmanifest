@@ -1,0 +1,17 @@
+{
+  "name": "LOOKIN — Native Face Unlock for macOS",
+  "short_name": "LOOKIN",
+  "description": "Native, on-device Face Unlock for macOS built in Swift 6 with Dynamic Island HUD and AES-256-GCM Keychain security.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4FAFF",
+  "theme_color": "#1692FF",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

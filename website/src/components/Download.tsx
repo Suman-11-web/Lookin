@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Cpu, Download as DownloadIcon, Terminal } from 'lucide-react';
 import BubbleBackdrop from './BubbleBackdrop';
+import { APP_VERSION, DMG_FILENAME, DOWNLOAD_URL, GITHUB_REPO } from '../config/release';
 
-const GITHUB_REPO = 'https://github.com/Suman-11-web/Lookin';
-const DIRECT_DMG_URL =
-  'https://github.com/Suman-11-web/Lookin/releases/download/v1.2.5/Lookin-1.2.5.dmg';
 const GATEKEEPER_CMD = 'xattr -cr /Applications/Lookin.app && open /Applications/Lookin.app';
 
 export default function Download() {
@@ -45,14 +43,14 @@ export default function Download() {
             Meet your new way to unlock.
           </h2>
           <p className="mt-5 max-w-xl mx-auto text-[17px] leading-relaxed text-[#515154] dark:text-[#98A2B3]">
-            Download <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">Lookin v1.2.5</strong>{' '}
+            Download <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">Lookin v{APP_VERSION}</strong>{' '}
             directly as a Universal macOS DMG—free and open source under the MIT License.
           </p>
 
           {/* Direct DMG Download Buttons — Bulletproof hover contrast */}
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <a
-              href={DIRECT_DMG_URL}
+              href={DOWNLOAD_URL}
               className="btn-download-blue inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-[14.5px] font-semibold w-full sm:w-auto"
             >
               <DownloadIcon className="w-4 h-4" />
@@ -60,7 +58,7 @@ export default function Download() {
             </a>
 
             <a
-              href={DIRECT_DMG_URL}
+              href={DOWNLOAD_URL}
               className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-[14.5px] font-medium bg-white/85 dark:bg-[#131C26] text-[#1D1D1F] dark:text-[#F5F5F7] border border-[#007AFF]/15 dark:border-white/[0.12] hover:border-[#007AFF]/50 dark:hover:border-[#55DFFF]/45 transition-all duration-300 w-full sm:w-auto"
             >
               <Cpu className="w-4 h-4 text-[#007AFF] dark:text-[#55DFFF]" />
@@ -95,8 +93,8 @@ export default function Download() {
               </div>
               <div className="rounded-xl bg-[#F4FAFF] dark:bg-[#060A0F]/80 border border-[#007AFF]/[0.08] dark:border-white/[0.06] px-4 py-3">
                 <p className="text-[#6E6E73] dark:text-[#86868B]">Release</p>
-                <p className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mt-0.5">
-                  v1.2.5 · Lookin-1.2.5.dmg
+                <p className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mt-0.5 truncate">
+                  v{APP_VERSION} · {DMG_FILENAME}
                 </p>
               </div>
             </div>
