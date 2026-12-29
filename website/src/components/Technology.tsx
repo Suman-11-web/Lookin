@@ -19,7 +19,7 @@ const technologies = [
 
 export default function Technology() {
   return (
-    <section className="py-24 sm:py-32 px-6 bg-[#F5F5F7] dark:bg-[#080A0B] transition-colors duration-300">
+    <section className="py-24 sm:py-32 px-6 bg-[#EBF6FF] dark:bg-[#060A0F] transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

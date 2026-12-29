@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CustomCursor from './components/CustomCursor';
 import FloatingNav from './components/FloatingNav';
 import Hero from './components/Hero';
 import ProductDemo from './components/ProductDemo';
@@ -31,7 +32,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1D1D1F] dark:bg-[#080A0B] dark:text-[#F5F5F7] transition-colors duration-300">
+    <div className="min-h-screen bg-[#F4FAFF] text-[#1D1D1F] dark:bg-[#060A0F] dark:text-[#F5F5F7] transition-colors duration-300">
+      <CustomCursor />
       <FloatingNav theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero theme={theme} />

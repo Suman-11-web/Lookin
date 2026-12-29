@@ -18,6 +18,7 @@ import {
   UserCheck,
   Wifi,
 } from 'lucide-react';
+import BubbleBackdrop from './BubbleBackdrop';
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -44,9 +45,10 @@ export default function Features() {
   return (
     <section
       id="features"
-      className="relative py-20 sm:py-28 px-6 bg-white dark:bg-[#080A0B] transition-colors duration-300"
+      className="relative py-20 sm:py-28 px-6 bg-[#EBF6FF] dark:bg-[#080D14] overflow-hidden transition-colors duration-300"
     >
-      <div className="max-w-6xl mx-auto space-y-28 sm:space-y-36">
+      <BubbleBackdrop variant="ambient" />
+      <div className="relative z-10 max-w-6xl mx-auto space-y-28 sm:space-y-36">
         {/* FEATURE 1: Your face stays yours. */}
         <motion.div
           {...fadeUp}

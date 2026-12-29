@@ -15,12 +15,12 @@ export default function FloatingNav({ theme, onToggleTheme }: FloatingNavProps) 
 
   return (
     <>
-      {/* Minimal Subtle Top Bar (Unobtrusive — lets the light-blue hero breathe) */}
+      {/* Minimal Subtle Top Bar */}
       <header className="fixed top-0 inset-x-0 z-40 pointer-events-none">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <a
             href="#overview"
-            className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 dark:bg-black/30 backdrop-blur-xl border border-white/25 dark:border-white/10 text-white text-[13px] font-semibold tracking-[0.04em] shadow-sm hover:bg-white/25 transition-colors"
+            className="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/18 dark:bg-black/35 backdrop-blur-xl border border-white/30 dark:border-white/12 text-white text-[13px] font-semibold tracking-[0.04em] shadow-sm hover:bg-white/28 transition-colors"
           >
             <img src="./logo.png" alt="LOOKIN" className="w-5 h-5 rounded-[5px]" />
             <span>LOOKIN</span>
@@ -31,10 +31,10 @@ export default function FloatingNav({ theme, onToggleTheme }: FloatingNavProps) 
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white/15 dark:bg-black/30 backdrop-blur-xl border border-white/25 dark:border-white/10 text-white text-[12.5px] font-medium hover:bg-white/25 transition-colors"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white/18 dark:bg-black/35 backdrop-blur-xl border border-white/30 dark:border-white/12 text-white text-[12.5px] font-medium hover:bg-white/28 transition-colors"
             >
               GitHub
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-85" />
             </a>
           </div>
         </div>
@@ -67,6 +67,7 @@ export default function FloatingNav({ theme, onToggleTheme }: FloatingNavProps) 
             }`}
           >
             {[
+              { label: 'Demo', href: '#demo' },
               { label: 'Features', href: '#features' },
               { label: 'Security', href: '#security' },
               { label: 'FAQ', href: '#faq' },
@@ -99,14 +100,10 @@ export default function FloatingNav({ theme, onToggleTheme }: FloatingNavProps) 
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            {/* Primary Direct DMG Download CTA */}
+            {/* Primary Direct DMG Download CTA — Bulletproof hover contrast */}
             <a
               href={DIRECT_DMG_URL}
-              className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-[12.5px] sm:text-[13px] font-semibold transition-all duration-200 hover:scale-[1.02] ${
-                isDark
-                  ? 'bg-[#F5F5F7] text-[#080A0B] hover:bg-white shadow-[0_0_20px_rgba(85,223,255,0.25)]'
-                  : 'bg-[#1D1D1F] text-white hover:bg-black shadow-[0_4px_14px_rgba(0,0,0,0.22)]'
-              }`}
+              className="btn-download-primary inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-[12.5px] sm:text-[13px] font-semibold"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>

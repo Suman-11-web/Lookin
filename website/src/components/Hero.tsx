@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Download, ShieldCheck } from 'lucide-react';
+import BubbleBackdrop from './BubbleBackdrop';
 
 const GITHUB_URL = 'https://github.com/Suman-11-web/Lookin';
 const DIRECT_DMG_URL =
@@ -32,6 +33,9 @@ export default function Hero({ theme }: HeroProps) {
         isDark ? 'hero-sky-dark' : 'hero-sky-light'
       }`}
     >
+      {/* Epic Floating Light-Blue 3D Glass Bubbles */}
+      <BubbleBackdrop variant="hero" />
+
       {/* Subtle Apple Architectural Light Grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-light-rays" />
 
@@ -41,7 +45,7 @@ export default function Hero({ theme }: HeroProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-xl border border-white/30 mb-8 shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/18 backdrop-blur-xl border border-white/35 mb-8 shadow-sm"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#65E6A0] shadow-[0_0_8px_#65E6A0]" />
           <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-white">
@@ -66,13 +70,13 @@ export default function Hero({ theme }: HeroProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 max-w-2xl mx-auto text-lg sm:text-[21px] leading-[1.48] text-white/90 font-normal"
+          className="mt-7 max-w-2xl mx-auto text-lg sm:text-[21px] leading-[1.48] text-white/92 font-normal"
         >
           Experience a new way to unlock your Mac. Intelligent facial recognition,
           private on-device processing, and a beautifully native macOS experience.
         </motion.p>
 
-        {/* Hero CTAs (Direct DMG Download + GitHub) */}
+        {/* Hero CTAs — Bulletproof contrast on hover in Light & Dark modes */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -81,7 +85,7 @@ export default function Hero({ theme }: HeroProps) {
         >
           <a
             href={DIRECT_DMG_URL}
-            className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[15px] font-semibold bg-[#1D1D1F] text-white hover:bg-black dark:bg-[#F5F5F7] dark:text-[#080A0B] dark:hover:bg-white transition-all duration-300 hover:scale-[1.02] shadow-[0_14px_34px_rgba(0,0,0,0.24)] w-full sm:w-auto"
+            className="btn-download-primary inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[15px] font-semibold w-full sm:w-auto"
           >
             <Download className="w-4 h-4" />
             Download for macOS
@@ -90,7 +94,7 @@ export default function Hero({ theme }: HeroProps) {
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-[15px] font-semibold text-white bg-white/18 backdrop-blur-xl border border-white/35 hover:bg-white/28 transition-all duration-300 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-[15px] font-semibold text-white bg-white/18 backdrop-blur-xl border border-white/40 hover:bg-white/28 transition-all duration-300 w-full sm:w-auto"
           >
             Explore on GitHub
             <ArrowUpRight className="w-4 h-4" />
@@ -102,15 +106,15 @@ export default function Hero({ theme }: HeroProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.38 }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-[12px] font-medium text-white/85"
+          className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-[12px] font-medium text-white/90"
         >
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/14 backdrop-blur-md border border-white/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/16 backdrop-blur-md border border-white/25">
             <ShieldCheck className="w-3.5 h-3.5 text-[#65E6A0]" /> 100% On-Device
           </span>
-          <span className="px-3 py-1 rounded-full bg-white/14 backdrop-blur-md border border-white/20">
+          <span className="px-3 py-1 rounded-full bg-white/16 backdrop-blur-md border border-white/25">
             macOS 14.0+ · Apple Silicon &amp; Intel
           </span>
-          <span className="px-3 py-1 rounded-full bg-white/14 backdrop-blur-md border border-white/20">
+          <span className="px-3 py-1 rounded-full bg-white/16 backdrop-blur-md border border-white/25">
             Free &amp; Open Source (MIT)
           </span>
         </motion.div>
@@ -132,7 +136,7 @@ export default function Hero({ theme }: HeroProps) {
           {/* Outer Emerald & Cyan Illumination Halo */}
           <div
             aria-hidden="true"
-            className="absolute inset-4 rounded-[58px] bg-gradient-to-br from-[#65E6A0]/35 via-[#55DFFF]/30 to-transparent blur-[36px]"
+            className="absolute inset-4 rounded-[58px] bg-gradient-to-br from-[#65E6A0]/35 via-[#55DFFF]/35 to-transparent blur-[36px]"
           />
 
           {/* Orbital Recognition Rings */}
@@ -140,25 +144,23 @@ export default function Hero({ theme }: HeroProps) {
             aria-hidden="true"
             animate={prefersReducedMotion ? undefined : { rotate: 360 }}
             transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-0 rounded-full border border-white/35 dark:border-[#65E6A0]/25"
+            className="absolute inset-0 rounded-full border border-white/40 dark:border-[#65E6A0]/25"
             style={{ borderStyle: 'dashed', borderWidth: '1px' }}
           />
           <motion.div
             aria-hidden="true"
             animate={prefersReducedMotion ? undefined : { rotate: -360 }}
             transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-5 rounded-full border border-white/25 dark:border-[#55DFFF]/25"
+            className="absolute inset-5 rounded-full border border-white/30 dark:border-[#55DFFF]/25"
           />
 
           {/* Dark Glass Squircle Pedestal */}
-          <div className="relative w-[196px] h-[196px] sm:w-[218px] sm:h-[218px] rounded-[48px] bg-gradient-to-b from-[#161C20]/95 via-[#0D1215]/95 to-[#080A0B] p-5 border border-white/30 dark:border-[#65E6A0]/30 shadow-[0_32px_85px_rgba(0,30,75,0.45),0_0_50px_rgba(101,230,160,0.22),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden flex items-center justify-center">
-            {/* Specular Top Reflective Highlight */}
+          <div className="relative w-[196px] h-[196px] sm:w-[218px] sm:h-[218px] rounded-[48px] bg-gradient-to-b from-[#161C20]/95 via-[#0D1215]/95 to-[#080A0B] p-5 border border-white/35 dark:border-[#65E6A0]/30 shadow-[0_32px_85px_rgba(0,30,75,0.42),0_0_50px_rgba(101,230,160,0.22),inset_0_1px_1px_rgba(255,255,255,0.28)] overflow-hidden flex items-center justify-center">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-12 inset-x-4 h-24 rounded-full bg-gradient-to-b from-white/[0.18] to-transparent blur-md"
             />
 
-            {/* Real Repository LOOKIN Light-Blue App Icon */}
             <div className="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
               <img
                 src="./logo.png"
@@ -166,7 +168,6 @@ export default function Hero({ theme }: HeroProps) {
                 className="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(85,223,255,0.38)]"
               />
 
-              {/* Animated Electric Cyan Scanning Beam */}
               {!prefersReducedMotion && (
                 <motion.div
                   aria-hidden="true"
@@ -179,7 +180,6 @@ export default function Hero({ theme }: HeroProps) {
                 />
               )}
 
-              {/* Recognition Pulse Ring */}
               {!prefersReducedMotion && scanPhase === 'recognized' && (
                 <motion.div
                   aria-hidden="true"
@@ -197,8 +197,8 @@ export default function Hero({ theme }: HeroProps) {
         <div
           className={`mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full backdrop-blur-xl border shadow-sm ${
             isDark
-              ? 'bg-[#111411]/90 border-white/[0.1] text-[#F5F5F7]'
-              : 'bg-white/85 border-black/[0.06] text-[#1D1D1F]'
+              ? 'bg-[#0D141C]/90 border-white/[0.12] text-[#F5F5F7]'
+              : 'bg-white/88 border-white/90 text-[#1D1D1F]'
           }`}
         >
           {scanPhase === 'recognized' ? (
@@ -213,7 +213,7 @@ export default function Hero({ theme }: HeroProps) {
           ) : (
             <>
               <span className="w-2 h-2 rounded-full bg-[#007AFF] dark:bg-[#55DFFF] animate-pulse" />
-              <span className="text-[12px] font-medium text-[#6E6E73] dark:text-[#86868B] tracking-wide">
+              <span className="text-[12px] font-medium text-[#515154] dark:text-[#98A2B3] tracking-wide">
                 On-Device Biometric Scan
               </span>
             </>

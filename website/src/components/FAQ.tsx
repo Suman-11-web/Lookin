@@ -31,7 +31,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-24 sm:py-32 px-6 bg-white dark:bg-[#080A0B] border-t border-black/[0.06] dark:border-white/[0.06] transition-colors duration-300"
+      className="py-24 sm:py-32 px-6 bg-[#F4FAFF] dark:bg-[#060A0F] border-t border-[#007AFF]/[0.08] dark:border-white/[0.06] transition-colors duration-300"
     >
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
