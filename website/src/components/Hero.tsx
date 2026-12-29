@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Download, ShieldCheck } from 'lucide-react';
 import BubbleBackdrop from './BubbleBackdrop';
 import { APP_VERSION, DOWNLOAD_URL, GITHUB_REPO } from '../config/release';
@@ -11,8 +11,6 @@ interface HeroProps {
 export default function Hero({ theme }: HeroProps) {
   const isDark = theme === 'dark';
   const prefersReducedMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const iconParallaxY = useTransform(scrollY, [0, 500], [0, prefersReducedMotion ? 0 : 42]);
   const [scanPhase, setScanPhase] = useState<'scanning' | 'recognized'>('scanning');
 
   useEffect(() => {
@@ -119,36 +117,27 @@ export default function Hero({ theme }: HeroProps) {
 
       {/* Floating LOOKIN Dark-Glass Biometric Icon Showcase */}
       <motion.div
-        style={{ y: iconParallaxY }}
-        initial={{ opacity: 0, scale: 0.92, y: 26 }}
+        initial={{ opacity: 0, scale: 0.94, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 1.0, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 mt-14 sm:mt-16 flex flex-col items-center"
       >
-        <motion.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -10, 0] }}
-          transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative flex items-center justify-center w-[264px] h-[264px] sm:w-[304px] sm:h-[304px]"
-        >
+        <div className="animate-icon-float relative flex items-center justify-center w-[264px] h-[264px] sm:w-[304px] sm:h-[304px]">
           {/* Outer Emerald & Cyan Illumination Halo */}
           <div
             aria-hidden="true"
-            className="absolute inset-4 rounded-[58px] bg-gradient-to-br from-[#65E6A0]/35 via-[#55DFFF]/35 to-transparent blur-[36px]"
+            className="absolute inset-4 rounded-[58px] bg-gradient-to-br from-[#65E6A0]/30 via-[#55DFFF]/30 to-transparent blur-[24px]"
           />
 
-          {/* Orbital Recognition Rings */}
-          <motion.div
+          {/* GPU-Composited Orbital Recognition Rings */}
+          <div
             aria-hidden="true"
-            animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-            transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-0 rounded-full border border-white/40 dark:border-[#65E6A0]/25"
+            className="animate-orbit-cw absolute inset-0 rounded-full border border-white/40 dark:border-[#65E6A0]/25"
             style={{ borderStyle: 'dashed', borderWidth: '1px' }}
           />
-          <motion.div
+          <div
             aria-hidden="true"
-            animate={prefersReducedMotion ? undefined : { rotate: -360 }}
-            transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-5 rounded-full border border-white/30 dark:border-[#55DFFF]/25"
+            className="animate-orbit-ccw absolute inset-5 rounded-full border border-white/30 dark:border-[#55DFFF]/25"
           />
 
           {/* Dark Glass Squircle Pedestal */}
@@ -188,7 +177,7 @@ export default function Hero({ theme }: HeroProps) {
               )}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Live Status Micro-Indicator */}
         <div

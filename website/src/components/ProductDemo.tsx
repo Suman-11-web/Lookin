@@ -39,7 +39,7 @@ const SEQUENCE_STEPS: { id: DemoPhase; label: string; caption: string; durationM
  * - unlocked:    Animated bold checkmark + expanding emerald ripple wave
  * - rejected:    Apple Red (#FF453A) out-of-phase shaking wrong-face with downturned mouth
  */
-function LookinNotchCanvas({ phase }: { phase: DemoPhase }) {
+function LookinNotchCanvas({ phase, isVisible }: { phase: DemoPhase; isVisible: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const phaseStartRef = useRef<number>(performance.now());
   const prefersReducedMotion = useReducedMotion();
@@ -49,6 +49,7 @@ function LookinNotchCanvas({ phase }: { phase: DemoPhase }) {
   }, [phase]);
 
   useEffect(() => {
+    if (!isVisible) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -156,7 +157,7 @@ function LookinNotchCanvas({ phase }: { phase: DemoPhase }) {
       ];
 
       ctx.save();
-      const segments = 56;
+      const segments = 36;
       const fov = 140;
 
       for (const ring of rings) {
@@ -197,14 +198,12 @@ function LookinNotchCanvas({ phase }: { phase: DemoPhase }) {
         // Pass 1: Soft Phosphor Motion-Blur Halo (#66E878)
         ctx.beginPath();
         pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-        ctx.strokeStyle = 'rgba(102, 232, 120, 0.35)';
-        ctx.lineWidth = ring.width + 3.6;
-        ctx.shadowColor = '#66E878';
-        ctx.shadowBlur = 12;
+        ctx.strokeStyle = 'rgba(102, 232, 120, 0.32)';
+        ctx.lineWidth = ring.width + 4.2;
+        ctx.shadowBlur = 0;
         ctx.stroke();
 
         // Pass 2: Crisp Core + Specular Front-Arc Highlight (#B8FFBF)
-        ctx.shadowBlur = 4;
         for (let i = 0; i < segments; i++) {
           const a = pts[i];
           const b = pts[i + 1];
@@ -318,7 +317,7 @@ function LookinNotchCanvas({ phase }: { phase: DemoPhase }) {
 
     rafId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(rafId);
-  }, [phase, prefersReducedMotion]);
+  }, [phase, isVisible, prefersReducedMotion]);
 
   return (
     <canvas
@@ -332,12 +331,22 @@ function LookinNotchCanvas({ phase }: { phase: DemoPhase }) {
 }
 
 export default function ProductDemo() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const [phase, setPhase] = useState<DemoPhase>('identifying');
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [isInView, setIsInView] = useState(true);
 
   useEffect(() => {
-    if (!isAutoPlaying || prefersReducedMotion) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { rootMargin: '120px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoPlaying || !isInView || prefersReducedMotion) return;
     if (phase === 'rejected') {
       const recover = setTimeout(() => setPhase('identifying'), 2200);
       return () => clearTimeout(recover);
@@ -349,7 +358,7 @@ export default function ProductDemo() {
       setPhase(next.id);
     }, current.durationMs);
     return () => clearTimeout(timer);
-  }, [phase, isAutoPlaying, prefersReducedMotion]);
+  }, [phase, isAutoPlaying, isInView, prefersReducedMotion]);
 
   const activeCaption =
     phase === 'rejected'
@@ -361,6 +370,7 @@ export default function ProductDemo() {
 
   return (
     <section
+      ref={sectionRef}
       id="demo"
       className="relative py-24 sm:py-32 px-6 bg-[#F4FAFF] dark:bg-[#060A0F] overflow-hidden transition-colors duration-300"
     >
@@ -460,7 +470,7 @@ export default function ProductDemo() {
                         transition={{ duration: 0.25 }}
                         className="mt-4 flex flex-col items-center"
                       >
-                        <LookinNotchCanvas phase={phase} />
+                        <LookinNotchCanvas phase={phase} isVisible={isInView} />
                         <span
                           className={`mt-1 text-[10.5px] font-semibold tracking-[0.06em] uppercase ${
                             phase === 'rejected' ? 'text-[#FF453A]' : 'text-[#66E878]'

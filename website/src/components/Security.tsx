@@ -47,10 +47,14 @@ export default function Security() {
       id="security"
       className="relative py-28 sm:py-36 px-6 bg-[#111411] border-y border-white/[0.06] overflow-hidden"
     >
-      {/* Subtle Radial Emerald Architectural Glow */}
+      {/* Subtle Radial Emerald Architectural Glow (zero-blur radial gradient) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[460px] rounded-full bg-[#65E6A0]/[0.05] blur-[150px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 65% at 50% 0%, rgba(101, 230, 160, 0.09) 0%, transparent 72%)',
+        }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto">

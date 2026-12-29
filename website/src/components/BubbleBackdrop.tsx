@@ -1,32 +1,28 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 
 interface BubbleSpec {
   size: number;
   left: string;
   top: string;
-  duration: number;
-  delay: number;
-  driftY: number;
-  driftX: number;
+  duration: string;
+  delay: string;
   opacity: number;
+  alt: boolean;
 }
 
 const HERO_BUBBLES: BubbleSpec[] = [
-  { size: 220, left: '6%', top: '12%', duration: 11, delay: 0, driftY: -26, driftX: 14, opacity: 0.52 },
-  { size: 130, left: '18%', top: '62%', duration: 9, delay: 1.2, driftY: -20, driftX: -12, opacity: 0.44 },
-  { size: 290, left: '78%', top: '8%', duration: 13, delay: 0.5, driftY: -30, driftX: -16, opacity: 0.48 },
-  { size: 96, left: '72%', top: '54%', duration: 8.5, delay: 1.8, driftY: -22, driftX: 10, opacity: 0.55 },
-  { size: 165, left: '88%', top: '68%', duration: 10.5, delay: 0.9, driftY: -24, driftX: -14, opacity: 0.42 },
-  { size: 74, left: '30%', top: '22%', duration: 7.5, delay: 2.1, driftY: -18, driftX: 8, opacity: 0.5 },
-  { size: 118, left: '54%', top: '76%', duration: 9.8, delay: 0.4, driftY: -20, driftX: 12, opacity: 0.36 },
-  { size: 58, left: '42%', top: '14%', duration: 7, delay: 1.5, driftY: -15, driftX: -8, opacity: 0.46 },
+  { size: 220, left: '6%', top: '12%', duration: '11s', delay: '0s', opacity: 0.52, alt: false },
+  { size: 130, left: '18%', top: '62%', duration: '9s', delay: '1.2s', opacity: 0.44, alt: true },
+  { size: 280, left: '78%', top: '8%', duration: '13s', delay: '0.5s', opacity: 0.46, alt: true },
+  { size: 96, left: '72%', top: '54%', duration: '8.5s', delay: '1.8s', opacity: 0.52, alt: false },
+  { size: 165, left: '88%', top: '68%', duration: '10.5s', delay: '0.9s', opacity: 0.42, alt: true },
+  { size: 74, left: '30%', top: '22%', duration: '7.5s', delay: '2.1s', opacity: 0.48, alt: false },
 ];
 
 const AMBIENT_BUBBLES: BubbleSpec[] = [
-  { size: 260, left: '-4%', top: '16%', duration: 14, delay: 0, driftY: -22, driftX: 12, opacity: 0.28 },
-  { size: 180, left: '84%', top: '34%', duration: 12, delay: 1.1, driftY: -20, driftX: -14, opacity: 0.24 },
-  { size: 220, left: '10%', top: '68%', duration: 15, delay: 0.6, driftY: -24, driftX: 10, opacity: 0.22 },
-  { size: 140, left: '76%', top: '78%', duration: 11, delay: 1.8, driftY: -18, driftX: -10, opacity: 0.26 },
+  { size: 240, left: '-4%', top: '16%', duration: '14s', delay: '0s', opacity: 0.26, alt: false },
+  { size: 170, left: '84%', top: '34%', duration: '12s', delay: '1.1s', opacity: 0.22, alt: true },
+  { size: 190, left: '10%', top: '70%', duration: '15s', delay: '0.6s', opacity: 0.2, alt: false },
 ];
 
 interface BubbleBackdropProps {
@@ -34,40 +30,31 @@ interface BubbleBackdropProps {
 }
 
 export default function BubbleBackdrop({ variant }: BubbleBackdropProps) {
-  const prefersReducedMotion = useReducedMotion();
   const list = variant === 'hero' ? HERO_BUBBLES : AMBIENT_BUBBLES;
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      style={{ contain: 'strict' }}
     >
       {list.map((b, idx) => (
-        <motion.div
+        <div
           key={`${variant}-${idx}`}
-          animate={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  y: [0, b.driftY, 0],
-                  x: [0, b.driftX, 0],
-                  scale: [1, 1.045, 1],
-                }
+          style={
+            {
+              width: b.size,
+              height: b.size,
+              left: b.left,
+              top: b.top,
+              opacity: b.opacity,
+              '--bubble-dur': b.duration,
+              '--bubble-delay': b.delay,
+            } as CSSProperties
           }
-          transition={{
-            duration: b.duration,
-            delay: b.delay,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          style={{
-            width: b.size,
-            height: b.size,
-            left: b.left,
-            top: b.top,
-            opacity: b.opacity,
-          }}
-          className="absolute rounded-full liquid-bubble"
+          className={`absolute rounded-full liquid-bubble ${
+            b.alt ? 'animate-bubble-b' : 'animate-bubble-a'
+          }`}
         />
       ))}
     </div>
