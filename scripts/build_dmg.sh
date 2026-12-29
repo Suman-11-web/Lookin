@@ -3,13 +3,13 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="Lookin"
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
 BUILD_DIR="$ROOT_DIR/build"
 APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
 DMG_STAGING="$BUILD_DIR/dmg-staging"
 DMG_PATH="$BUILD_DIR/${APP_NAME}-${VERSION}.dmg"
 
-if [[ ! -d "$APP_BUNDLE" ]]; then
+if [[ "${SKIP_APP_BUILD:-0}" != "1" ]]; then
     bash "$ROOT_DIR/scripts/build_app.sh"
 fi
 
@@ -29,4 +29,4 @@ hdiutil create \
     "$DMG_PATH"
 
 rm -rf "$DMG_STAGING"
-echo "==> DMG ready: $DMG_PATH"
+echo "==> Full DMG ready: $DMG_PATH"

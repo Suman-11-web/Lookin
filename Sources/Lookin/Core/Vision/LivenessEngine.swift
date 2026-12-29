@@ -3,22 +3,25 @@ import Vision
 import CoreVideo
 import CoreGraphics
 
-/// Multi-cue rolling-window liveness detector.
-/// - Deny cues (instant spoof rejection): high specular screen glare or a rectangular phone/tablet bezel framing the face.
-/// - Confirm cues (real human proof): natural eye blink (EAR dip) or micro 3D head/nose parallax movement.
+/// Strict multi-cue rolling-window liveness detector designed to block phone selfies,
+/// printed photos, and screen replays while staying effortless for real humans.
+/// - Deny cues: phone/tablet/paper bezel framing the face, or unnatural screen glare.
+/// - Confirm cues (Heavy mode): genuine eye blink (close -> reopen cycle) OR true 3D
+///   perspective head turn (yaw change coupled with non-rigid nose-vs-eye-midpoint parallax).
 public final class LivenessEngine: @unchecked Sendable {
     private struct FrameSample {
         let timestamp: Date
         let ear: Float
         let yaw: Double
         let pitch: Double
-        let nose: CGPoint?
+        let noseEyeOffsetX: Float?
+        let boxCenter: CGPoint
         let glare: Float
         let deviceFrame: Bool
     }
 
     private var window: [FrameSample] = []
-    private let windowDuration: TimeInterval = 2.2
+    private let windowDuration: TimeInterval = 2.6
     private var frameCounter: Int = 0
 
     public init() {}
@@ -41,9 +44,9 @@ public final class LivenessEngine: @unchecked Sendable {
             faceBox: face.boundingBox
         )
 
-        // Run rectangle detection every 4th frame to keep CPU/GPU ultra-low
+        // Check for phone/screen/paper bezel every 3rd frame
         let hasDeviceFrame: Bool
-        if frameCounter % 4 == 1 {
+        if frameCounter % 3 == 1 {
             hasDeviceFrame = detectSpoofRectangle(pixelBuffer: pixelBuffer, faceBox: face.boundingBox)
         } else {
             hasDeviceFrame = window.last?.deviceFrame ?? false
@@ -51,12 +54,19 @@ public final class LivenessEngine: @unchecked Sendable {
 
         let ear = computeEyeAspectRatio(leftEye: face.leftEyePoints, rightEye: face.rightEyePoints)
 
+        // Nose horizontal offset relative to eye midpoint (changes on REAL 3D head turn, stays constant on flat 2D photo!)
+        let noseEyeOffsetX: Float? = {
+            guard let nose = face.noseCenter, let eyeMid = face.eyeMidpoint else { return nil }
+            return Float(nose.x - eyeMid.x)
+        }()
+
         let sample = FrameSample(
             timestamp: now,
             ear: ear,
             yaw: face.yawRadians,
             pitch: face.pitchRadians,
-            nose: face.noseCenter,
+            noseEyeOffsetX: noseEyeOffsetX,
+            boxCenter: CGPoint(x: face.boundingBox.midX, y: face.boundingBox.midY),
             glare: glareRatio,
             deviceFrame: hasDeviceFrame
         )
@@ -76,59 +86,64 @@ public final class LivenessEngine: @unchecked Sendable {
             return telemetry
         }
 
-        // 1. Evaluate Deny Cues (Spoof detection)
-        let recentGlareFrames = window.suffix(4).filter { $0.glare > 0.28 }.count
+        // 1. DENY CUES (Phone/screen bezel & screen glare)
+        let recentBezelFrames = window.suffix(6).filter { $0.deviceFrame }.count
+        if recentBezelFrames >= 2 {
+            telemetry.isLive = false
+            telemetry.spoofReason = "Phone/screen bezel detected"
+            return telemetry
+        }
+
+        let recentGlareFrames = window.suffix(5).filter { $0.glare > 0.26 }.count
         if recentGlareFrames >= 3 {
             telemetry.isLive = false
             telemetry.spoofReason = "Screen glare detected"
             return telemetry
         }
 
-        let recentBezelFrames = window.suffix(5).filter { $0.deviceFrame }.count
-        if recentBezelFrames >= 2 {
-            telemetry.isLive = false
-            telemetry.spoofReason = "Phone/screen bezel framing face"
-            return telemetry
-        }
-
-        // Light mode passes as soon as deny cues are clean over at least 3 frames
+        // Light mode passes after 4 clean anti-spoof frames
         if strictness == .light {
-            telemetry.isLive = window.count >= 3
+            telemetry.isLive = window.count >= 4
             telemetry.confirmCue = telemetry.isLive ? "Anti-spoof clear" : nil
             return telemetry
         }
 
-        // 2. Evaluate Confirm Cues (Heavy mode: blink OR micro head/nose parallax)
-        let ears = window.map(\.ear).filter { $0 > 0.01 }
-        if let maxEAR = ears.max(), let minEAR = ears.min(), maxEAR > 0.18 {
+        // 2. CONFIRM CUES (Heavy mode — blocks flat 2D photos & phone selfies!)
+        // Cue A: Genuine Blink Cycle (Eyes open -> dip >= 20% -> reopen back up)
+        // A static photo can NEVER blink and reopen!
+        let validEars = window.map(\.ear).filter { $0 > 0.02 }
+        if validEars.count >= 5,
+           let maxEAR = validEars.max(),
+           let minEAR = validEars.min(),
+           maxEAR > 0.16,
+           let minIdx = validEars.firstIndex(of: minEAR) {
             let dipRatio = (maxEAR - minEAR) / maxEAR
-            if dipRatio >= 0.24 {
+            let openBefore = validEars[..<minIdx].max() ?? 0
+            let openAfter = validEars[(minIdx + 1)...].max() ?? 0
+            if dipRatio >= 0.20 && openBefore >= minEAR * 1.16 && openAfter >= minEAR * 1.14 {
                 telemetry.blinkDetected = true
             }
         }
 
+        // Cue B: True 3D Perspective Parallax (NOT flat hand tremor!)
+        // Requires a real 3D head turn (yaw >= 0.11 rad ~6.3 deg) paired with real non-rigid
+        // nose-tip shift relative to the eye midpoint (>= 0.032).
         let yaws = window.map(\.yaw)
-        let pitches = window.map(\.pitch)
         let yawSpan = (yaws.max() ?? 0) - (yaws.min() ?? 0)
-        let pitchSpan = (pitches.max() ?? 0) - (pitches.min() ?? 0)
+        let noseOffsets = window.compactMap(\.noseEyeOffsetX)
+        let noseParallaxSpan: Float = {
+            guard noseOffsets.count >= 4 else { return 0 }
+            return (noseOffsets.max() ?? 0) - (noseOffsets.min() ?? 0)
+        }()
 
-        var noseSpan: Float = 0
-        let noses = window.compactMap(\.nose)
-        if noses.count >= 3 {
-            let xs = noses.map { Float($0.x) }
-            let ys = noses.map { Float($0.y) }
-            noseSpan = hypot((xs.max() ?? 0) - (xs.min() ?? 0), (ys.max() ?? 0) - (ys.min() ?? 0))
-        }
-
-        let motionScore = Float(yawSpan + pitchSpan) + noseSpan * 2.5
-        telemetry.headMotionDelta = motionScore
+        telemetry.headMotionDelta = Float(yawSpan) + noseParallaxSpan
 
         if telemetry.blinkDetected {
             telemetry.isLive = true
             telemetry.confirmCue = "Natural blink confirmed"
-        } else if motionScore >= 0.045 && window.count >= 5 {
+        } else if yawSpan >= 0.10 && noseParallaxSpan >= 0.030 && window.count >= 5 {
             telemetry.isLive = true
-            telemetry.confirmCue = "3D micro-motion confirmed"
+            telemetry.confirmCue = "3D head parallax confirmed"
         } else {
             telemetry.isLive = false
         }
@@ -177,7 +192,6 @@ public final class LivenessEngine: @unchecked Sendable {
         let bytesPerRow = CVPixelBufferGetBytesPerRow(pixelBuffer)
         let buffer = baseAddress.assumingMemoryBound(to: UInt8.self)
 
-        // Vision coordinates have origin at bottom-left; CVPixelBuffer is top-left
         let startX = max(0, Int(faceBox.origin.x * CGFloat(width)))
         let endX = min(width - 1, Int((faceBox.origin.x + faceBox.width) * CGFloat(width)))
         let startY = max(0, Int((1.0 - faceBox.origin.y - faceBox.height) * CGFloat(height)))
@@ -213,9 +227,9 @@ public final class LivenessEngine: @unchecked Sendable {
 
     private func detectSpoofRectangle(pixelBuffer: CVPixelBuffer, faceBox: CGRect) -> Bool {
         let req = VNDetectRectanglesRequest()
-        req.minimumConfidence = 0.82
-        req.minimumSize = 0.25
-        req.maximumObservations = 3
+        req.minimumConfidence = 0.76
+        req.minimumSize = 0.18
+        req.maximumObservations = 4
 
         let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, orientation: .up, options: [:])
         guard (try? handler.perform([req])) != nil,
@@ -223,12 +237,12 @@ public final class LivenessEngine: @unchecked Sendable {
             return false
         }
 
-        // If a sharp high-confidence rectangle tightly encloses the face (like a phone screen or printed photo)
         for rect in rects {
             let box = rect.boundingBox
-            let containsFace = box.insetBy(dx: -0.05, dy: -0.05).contains(faceBox)
-            let notWholeFrame = box.width < 0.92 && box.height < 0.92
-            if containsFace && notWholeFrame {
+            let containsFace = box.insetBy(dx: -0.04, dy: -0.04).contains(faceBox)
+            let tightlyFramesFace = box.width < faceBox.width * 3.0 && box.height < faceBox.height * 3.0
+            let notWholeFrame = box.width < 0.90 && box.height < 0.90
+            if containsFace && tightlyFramesFace && notWholeFrame {
                 return true
             }
         }

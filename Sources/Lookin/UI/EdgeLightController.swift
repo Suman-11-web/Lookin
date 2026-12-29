@@ -25,10 +25,12 @@ public final class EdgeLightController {
             p.backgroundColor = .clear
             p.hasShadow = false
             p.ignoresMouseEvents = true
-            p.level = .screenSaver
+            p.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.maximumWindow)) - 1)
             p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
             p.contentView = hosting
             self.panel = p
+            p.orderFrontRegardless()
+            SkyLightBridge.shared.attachToLockScreen(p)
         }
         panel?.setFrame(screen.frame, display: true)
         panel?.orderFrontRegardless()

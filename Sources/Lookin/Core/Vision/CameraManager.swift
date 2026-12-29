@@ -8,11 +8,13 @@ public struct CameraDeviceInfo: Identifiable, Hashable, Sendable {
     public let isBuiltIn: Bool
 }
 
-/// Captures webcam frames strictly in memory (never written to disk).
+/// Captures HD webcam frames strictly in memory (never written to disk) with zero-backlog frame dropping.
 public final class CameraManager: NSObject, @unchecked Sendable {
     public let session = AVCaptureSession()
     private let videoOutput = AVCaptureVideoDataOutput()
     private let captureQueue = DispatchQueue(label: "com.lookin.camera.capture", qos: .userInteractive)
+    private let processingLock = NSLock()
+    private var isProcessingFrame = false
 
     private var onFrame: (@Sendable (CVPixelBuffer) -> Void)?
     private var isConfigured = false
@@ -78,7 +80,12 @@ public final class CameraManager: NSObject, @unchecked Sendable {
 
     private func configureSession(preferredDeviceID: String?) {
         session.beginConfiguration()
-        session.sessionPreset = .vga640x480
+        // Use crisp 720p HD when supported for sharper eye/skin/moiré fidelity, fallback to VGA
+        if session.canSetSessionPreset(.hd1280x720) {
+            session.sessionPreset = .hd1280x720
+        } else {
+            session.sessionPreset = .vga640x480
+        }
 
         for input in session.inputs {
             session.removeInput(input)
@@ -127,6 +134,20 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
         didOutput sampleBuffer: CMSampleBuffer,
         from connection: AVCaptureConnection
     ) {
+        processingLock.lock()
+        if isProcessingFrame {
+            processingLock.unlock()
+            return
+        }
+        isProcessingFrame = true
+        processingLock.unlock()
+
+        defer {
+            processingLock.lock()
+            isProcessingFrame = false
+            processingLock.unlock()
+        }
+
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         onFrame?(pixelBuffer)
     }

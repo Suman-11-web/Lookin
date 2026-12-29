@@ -152,10 +152,18 @@ public struct TrustedWiFi: Codable, Identifiable, Equatable, Sendable {
     }
 }
 
+public enum AppAppearanceMode: String, CaseIterable, Codable, Identifiable, Sendable {
+    case light = "Light"
+    case dark = "Dark"
+
+    public var id: String { rawValue }
+}
+
 public struct LookinSettings: Codable, Sendable {
     public var isEnabled: Bool = true
+    public var appearanceMode: AppAppearanceMode = .light
     public var triggerOnWake: Bool = true
-    public var triggerOnLock: Bool = false
+    public var triggerOnLock: Bool = true
     public var triggerOnSpacebar: Bool = true
     public var similarityThreshold: Float = 0.72
     public var livenessStrictness: LivenessStrictness = .heavy
@@ -170,6 +178,26 @@ public struct LookinSettings: Codable, Sendable {
     public var scanTimeoutSeconds: Double = 8.0
 
     public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? true
+        appearanceMode = try c.decodeIfPresent(AppAppearanceMode.self, forKey: .appearanceMode) ?? .light
+        triggerOnWake = try c.decodeIfPresent(Bool.self, forKey: .triggerOnWake) ?? true
+        triggerOnLock = try c.decodeIfPresent(Bool.self, forKey: .triggerOnLock) ?? true
+        triggerOnSpacebar = try c.decodeIfPresent(Bool.self, forKey: .triggerOnSpacebar) ?? true
+        similarityThreshold = try c.decodeIfPresent(Float.self, forKey: .similarityThreshold) ?? 0.72
+        livenessStrictness = try c.decodeIfPresent(LivenessStrictness.self, forKey: .livenessStrictness) ?? .heavy
+        showNotchAnimations = try c.decodeIfPresent(Bool.self, forKey: .showNotchAnimations) ?? true
+        enableEdgeLight = try c.decodeIfPresent(Bool.self, forKey: .enableEdgeLight) ?? true
+        edgeLightLuminanceThreshold = try c.decodeIfPresent(Float.self, forKey: .edgeLightLuminanceThreshold) ?? 0.24
+        enableTrackpadHaptics = try c.decodeIfPresent(Bool.self, forKey: .enableTrackpadHaptics) ?? true
+        autoLockTimeout = try c.decodeIfPresent(AutoLockTimeout.self, forKey: .autoLockTimeout) ?? .fourHours
+        requireTrustedPlaces = try c.decodeIfPresent(Bool.self, forKey: .requireTrustedPlaces) ?? false
+        trustedWiFiNetworks = try c.decodeIfPresent([TrustedWiFi].self, forKey: .trustedWiFiNetworks) ?? []
+        preferredCameraID = try c.decodeIfPresent(String.self, forKey: .preferredCameraID)
+        scanTimeoutSeconds = try c.decodeIfPresent(Double.self, forKey: .scanTimeoutSeconds) ?? 8.0
+    }
 }
 
 // MARK: - Runtime Scan & Telemetry State

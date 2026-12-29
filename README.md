@@ -10,7 +10,13 @@
 - **Notch Dynamic Island HUD & Edge Light**: Floating borderless notch/pill overlay with spring animations, hover-to-retry with trackpad haptics, and automatic low-light screen edge glow.
 - **Face Lab**: Built-in live telemetry console showing cosine similarity, capture quality, yaw/pitch, EAR blink value, glare ratio, ambient luminance, and FPS.
 
-## Build & Run
+## Download (macOS Universal DMG)
+Download the latest `Lookin-*.dmg` (Apple Silicon & Intel Universal) from the **Releases** section of this repository, drag **Lookin.app** to **Applications**, and if macOS Gatekeeper warns on first launch (ad-hoc signed open-source build), run:
+```bash
+xattr -cr /Applications/Lookin.app && open /Applications/Lookin.app
+```
+
+## Build from Source
 ```bash
 chmod +x scripts/build_app.sh
 ./scripts/build_app.sh

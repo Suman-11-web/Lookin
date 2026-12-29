@@ -13,6 +13,9 @@ public final class LookinCoordinator: ObservableObject {
     @Published public private(set) var isFaceLabActive: Bool = false
     @Published public private(set) var faceLabMetrics: FaceLabMetrics = FaceLabMetrics()
     @Published public private(set) var statusBanner: String = "Ready"
+    @Published public private(set) var isAccessibilityGranted: Bool = false
+    @Published public private(set) var isCameraGranted: Bool = false
+    @Published public private(set) var recentEvents: [String] = []
 
     public let vault = VaultManager.shared
     public let settingsStore = SettingsStore.shared
@@ -27,12 +30,15 @@ public final class LookinCoordinator: ObservableObject {
 
     private var scanTimeoutTask: Task<Void, Never>?
     private var dismissTask: Task<Void, Never>?
+    private var permissionPollTimer: Timer?
+    private var appActiveObserver: NSObjectProtocol?
     private var lastUnlockTimestamp: Date = .distantPast
     private var isDryRun: Bool = false
     private var lastFrameDate: Date = Date()
     private var consecutiveMatchFrames: Int = 0
 
     private init() {
+        refreshPermissions()
         wireLockMonitor()
         notchOverlay.onHoverRetry = { [weak self] in
             Task { @MainActor in
@@ -41,15 +47,48 @@ public final class LookinCoordinator: ObservableObject {
         }
     }
 
+    public func refreshPermissions() {
+        let ax = PasswordTyper.isAccessibilityGranted()
+        let cam = CameraManager.authorizationStatus() == .authorized
+        if ax != isAccessibilityGranted { isAccessibilityGranted = ax }
+        if cam != isCameraGranted { isCameraGranted = cam }
+    }
+
     public func startServices() {
         lockMonitor.start()
         trustedPlaces.refreshCurrentNetwork()
+        refreshPermissions()
         updateStatusBanner()
+
+        permissionPollTimer?.invalidate()
+        permissionPollTimer = Timer.scheduledTimer(withTimeInterval: 1.2, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                self?.refreshPermissions()
+            }
+        }
+
+        if appActiveObserver == nil {
+            appActiveObserver = NotificationCenter.default.addObserver(
+                forName: NSApplication.didBecomeActiveNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor in
+                    self?.refreshPermissions()
+                }
+            }
+        }
     }
 
     public func stopServices() {
         stopScan()
         lockMonitor.stop()
+        permissionPollTimer?.invalidate()
+        permissionPollTimer = nil
+        if let obs = appActiveObserver {
+            NotificationCenter.default.removeObserver(obs)
+            appActiveObserver = nil
+        }
     }
 
     private func wireLockMonitor() {
@@ -57,7 +96,12 @@ public final class LookinCoordinator: ObservableObject {
             guard let self else { return }
             let settings = self.settingsStore.settings
             if settings.isEnabled && settings.triggerOnLock {
-                self.beginUnlockScan(dryRun: false)
+                // Wait ~0.85s so macOS finishes transitioning to the lock screen password field
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(nanoseconds: 850_000_000)
+                    guard let self, LockScreenMonitor.querySystemLockState(), !self.isScanning else { return }
+                    self.beginUnlockScan(dryRun: false)
+                }
             }
         }
 
@@ -65,14 +109,32 @@ public final class LookinCoordinator: ObservableObject {
             guard let self else { return }
             let settings = self.settingsStore.settings
             if settings.isEnabled && settings.triggerOnWake {
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(nanoseconds: 400_000_000)
+                    guard let self, LockScreenMonitor.querySystemLockState(), !self.isScanning else { return }
+                    self.beginUnlockScan(dryRun: false)
+                }
+            }
+        }
+
+        lockMonitor.onSpacebarWhileLocked = { [weak self] in
+            guard let self else { return }
+            let settings = self.settingsStore.settings
+            if settings.isEnabled && settings.triggerOnSpacebar && !self.isScanning {
                 self.beginUnlockScan(dryRun: false)
             }
         }
 
         lockMonitor.onScreenUnlocked = { [weak self] in
-            self?.stopScan()
-            self?.notchOverlay.hide()
-            self?.edgeLight.hide()
+            guard let self else { return }
+            self.stopScan()
+            self.edgeLight.hide()
+            if case .verified = self.notchState {
+                // Let the 3D spin -> animated Apple green checkmark finish cleanly on desktop
+                self.scheduleDismiss(after: 1.05)
+            } else {
+                self.notchOverlay.hide()
+            }
         }
     }
 
@@ -119,6 +181,16 @@ public final class LookinCoordinator: ObservableObject {
             return
         }
 
+        let hasV2Identity = enabledIdentities.contains { id in
+            id.samples.contains { FaceEmbeddingEngine.isCompatibleEmbedding($0.vector) }
+        }
+        guard hasV2Identity else {
+            appendEventLog("Legacy v1 face data detected — delete old face and re-enroll in Identities for Strict Biometric v2.")
+            updateNotch(.failed(reason: "Re-Enroll Face (v2)"))
+            scheduleDismiss(after: 2.8)
+            return
+        }
+
         if !dryRun {
             // Cooldown prevents re-typing right after a successful unlock
             if Date().timeIntervalSince(lastUnlockTimestamp) < 4.0 { return }
@@ -138,6 +210,7 @@ public final class LookinCoordinator: ObservableObject {
         dismissTask?.cancel()
         scanTimeoutTask?.cancel()
 
+        appendEventLog("Scan started (dryRun=\(dryRun), threshold=\(Int(settings.similarityThreshold * 100))%, liveness=\(settings.livenessStrictness.rawValue))")
         updateNotch(.scanning(progress: 0.15))
 
         let threshold = settings.similarityThreshold
@@ -212,7 +285,7 @@ public final class LookinCoordinator: ObservableObject {
         edgeThreshold: Float,
         dryRun: Bool
     ) {
-        guard let analysis = embeddingEngine.analyze(pixelBuffer: pixelBuffer) else {
+        guard let analysis = embeddingEngine.analyze(pixelBuffer: pixelBuffer, includeQuality: false) else {
             return
         }
 
@@ -232,9 +305,8 @@ public final class LookinCoordinator: ObservableObject {
             }
 
             if let spoofReason = liveness.spoofReason {
-                self.stopScan()
+                self.appendEventLog("Spoof cue: \(spoofReason) (glare=\(Int(liveness.glareRatio * 100))%)")
                 self.updateNotch(.spoofDetected(reason: spoofReason))
-                self.scheduleDismiss(after: 2.6)
                 return
             }
 
@@ -245,8 +317,8 @@ public final class LookinCoordinator: ObservableObject {
                match.score >= threshold,
                liveness.isLive {
                 self.consecutiveMatchFrames += 1
-                if self.consecutiveMatchFrames >= 2 {
-                    self.handleVerifiedMatch(identity: matchedIdentity, dryRun: dryRun)
+                if self.consecutiveMatchFrames >= 3 {
+                    self.handleVerifiedMatch(identity: matchedIdentity, score: match.score, dryRun: dryRun)
                 }
             } else {
                 self.consecutiveMatchFrames = 0
@@ -254,32 +326,87 @@ public final class LookinCoordinator: ObservableObject {
         }
     }
 
-    private func handleVerifiedMatch(identity: FaceIdentity, dryRun: Bool) {
+    private func handleVerifiedMatch(identity: FaceIdentity, score: Float, dryRun: Bool) {
         stopScan()
-        updateNotch(.verified(identityName: identity.name))
+        appendEventLog("Verified: \(identity.name) at \(Int(score * 100))% (dryRun=\(dryRun))")
 
         if settingsStore.settings.enableTrackpadHaptics {
             NSHapticFeedbackManager.defaultPerformer.perform(.generic, performanceTime: .now)
         }
 
-        if !dryRun {
-            // 5-Gate Security Check before password injection
-            guard vault.isSessionAuthorized,
-                  LockScreenMonitor.querySystemLockState(),
-                  PasswordTyper.isAccessibilityGranted() else {
-                scheduleDismiss(after: 1.8)
-                return
-            }
-
-            if let password = try? vault.retrieveMacPassword() {
-                lastUnlockTimestamp = Date()
-                DispatchQueue.global(qos: .userInteractive).async {
-                    _ = PasswordTyper.typePasswordAndSubmit(password)
-                }
-            }
+        if dryRun {
+            updateNotch(.verified(identityName: identity.name))
+            scheduleDismiss(after: 1.65)
+            return
         }
 
-        scheduleDismiss(after: 1.8)
+        let vaultOK = vault.isSessionAuthorized
+        let lockedOK = LockScreenMonitor.querySystemLockState()
+        let axOK = PasswordTyper.isAccessibilityGranted()
+        let hasPwd = vault.hasStoredPassword
+        appendEventLog("Gates -> vault=\(vaultOK) locked=\(lockedOK) ax=\(axOK) hasPwd=\(hasPwd)")
+
+        guard vaultOK, lockedOK, axOK else {
+            let reason = !axOK ? "Grant Accessibility" : (!vaultOK ? "Unlock Vault" : "Not Locked")
+            updateNotch(.failed(reason: reason))
+            appendEventLog("Unlock skipped: \(reason)")
+            scheduleDismiss(after: 2.2)
+            return
+        }
+
+        do {
+            let password = try vault.retrieveMacPassword()
+            lastUnlockTimestamp = Date()
+            updateNotch(.verified(identityName: "Unlocking…"))
+            appendEventLog("Strategy 1 (Unicode HID): typing \(password.count) chars + Return...")
+
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let ok1 = await Task.detached(priority: .userInitiated) {
+                    PasswordTyper.typePasswordUnicodeHID(password)
+                }.value
+                self.appendEventLog("Strategy 1 finished (ok=\(ok1))")
+
+                // Wait 1.4s and check if macOS actually unlocked
+                try? await Task.sleep(nanoseconds: 1_400_000_000)
+                if !LockScreenMonitor.querySystemLockState() {
+                    self.appendEventLog("SUCCESS: Mac unlocked!")
+                    self.scheduleDismiss(after: 1.00)
+                    return
+                }
+
+                // Still locked -> try Strategy 2 (Direct postToPid loginwindow)
+                self.appendEventLog("Still locked -> trying Strategy 2 (loginwindow PID)...")
+                let ok2 = await Task.detached(priority: .userInitiated) {
+                    PasswordTyper.typePasswordDirectToLoginWindow(password)
+                }.value
+                self.appendEventLog("Strategy 2 finished (ok=\(ok2))")
+
+                try? await Task.sleep(nanoseconds: 1_400_000_000)
+                if LockScreenMonitor.querySystemLockState() {
+                    self.appendEventLog("Still locked after both strategies. Check saved password or macOS Lock Screen keyboard protection.")
+                    self.updateNotch(.failed(reason: "Password Rejected / Blocked"))
+                    self.scheduleDismiss(after: 2.5)
+                } else {
+                    self.appendEventLog("SUCCESS: Mac unlocked via Strategy 2!")
+                    self.scheduleDismiss(after: 1.00)
+                }
+            }
+        } catch {
+            appendEventLog("Password error: \(error.localizedDescription)")
+            updateNotch(.failed(reason: "No Password Saved"))
+            scheduleDismiss(after: 2.2)
+        }
+    }
+
+    public func appendEventLog(_ message: String) {
+        let df = DateFormatter()
+        df.dateFormat = "HH:mm:ss"
+        let entry = "[\(df.string(from: Date()))] \(message)"
+        recentEvents.insert(entry, at: 0)
+        if recentEvents.count > 20 {
+            recentEvents.removeLast(recentEvents.count - 20)
+        }
     }
 
     private nonisolated func processFaceLabFrame(

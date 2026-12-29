@@ -12,14 +12,22 @@ struct LookinApp: App {
     var body: some Scene {
         Window("Lookin", id: "main-dashboard") {
             MainSettingsView()
+                .preferredColorScheme(settingsStore.settings.appearanceMode == .light ? .light : .dark)
+                .onAppear {
+                    applyAppAppearance(settingsStore.settings.appearanceMode)
+                }
+                .onChange(of: settingsStore.settings.appearanceMode) { _, newMode in
+                    applyAppAppearance(newMode)
+                }
         }
-        .defaultSize(width: 820, height: 580)
+        .defaultSize(width: 840, height: 600)
+        .windowToolbarStyle(.unified)
 
         MenuBarExtra("Lookin", systemImage: settingsStore.settings.isEnabled ? "faceid" : "eye.slash") {
             Text("Lookin · \(coordinator.statusBanner)")
             Divider()
 
-            Button("Open Dashboard…") {
+            Button("Open Lookin…") {
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: "main-dashboard")
             }
@@ -62,12 +70,18 @@ struct LookinApp: App {
             .keyboardShortcut("q")
         }
     }
+
+    private func applyAppAppearance(_ mode: AppAppearanceMode) {
+        NSApp.appearance = NSAppearance(named: mode == .light ? .aqua : .darkAqua)
+    }
 }
 
 @MainActor
 final class LookinAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
+        let mode = SettingsStore.shared.settings.appearanceMode
+        NSApp.appearance = NSAppearance(named: mode == .light ? .aqua : .darkAqua)
         LookinCoordinator.shared.startServices()
     }
 

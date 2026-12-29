@@ -35,6 +35,7 @@ swiftc \
     -framework CoreLocation \
     -framework CoreGraphics \
     -framework Accelerate \
+    -framework IOKit \
     -o "$BUILD_DIR/$APP_NAME" \
     "${SWIFT_FILES[@]}"
 
@@ -45,6 +46,10 @@ mkdir -p "$APP_BUNDLE/Contents/Resources"
 
 cp "$BUILD_DIR/$APP_NAME" "$APP_BUNDLE/Contents/MacOS/$APP_NAME"
 cp "$ROOT_DIR/Resources/Info.plist" "$APP_BUNDLE/Contents/Info.plist"
+
+if [[ -f "$ROOT_DIR/Resources/AppIcon.icns" ]]; then
+    cp "$ROOT_DIR/Resources/AppIcon.icns" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+fi
 
 if [[ -d "$ROOT_DIR/Resources/Models" ]]; then
     cp -R "$ROOT_DIR/Resources/Models" "$APP_BUNDLE/Contents/Resources/"
